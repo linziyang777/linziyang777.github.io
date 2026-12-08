@@ -660,6 +660,31 @@ nav{
 #intro .portal .spark{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:inSparkUp 2.1s linear infinite}
 @keyframes inSparkUp{0%{transform:translateY(12px) scale(.4);opacity:0}18%{opacity:.95}100%{transform:translateY(-72px) scale(.15);opacity:0}}
 
+/* ===== 第二幕：门中小人 → 卷轴提问 → 点击钻入 ===== */
+#intro .hallDoor .doorVoid{fill:var(--in-c-ground);stroke:var(--in-c-ink);stroke-width:2}
+#intro .hallDoor .doorGlow{fill:url(#gateGlow);opacity:0;transition:opacity .7s ease}
+#intro .hallDoor.lit .doorGlow{opacity:.38}
+#intro .hallWalker{opacity:0;transform-box:view-box;transform-origin:205px 560px;
+  transform:translate(205px,560px);transition:opacity .5s ease,transform 1.5s cubic-bezier(.32,.08,.35,1)}
+#intro .hallWalker.enter{opacity:1}
+#intro .hallWalker.walk{transform:translate(660px,560px)}
+#intro .hallWalker .bob{animation:inWalkBob .9s ease-in-out infinite}
+#intro .hallWalker .legL,#intro .hallWalker .legR{transform-box:fill-box;transform-origin:50% 0}
+#intro .hallWalker .legL{animation:inLegSwing .8s ease-in-out infinite}
+#intro .hallWalker .legR{animation:inLegSwing .8s ease-in-out infinite reverse}
+/* 站定后停腿，别在卷轴前原地踏步 */
+#intro .hallWalker.stop .bob,#intro .hallWalker.stop .legL,#intro .hallWalker.stop .legR{animation-play-state:paused}
+/* 提问气泡：卷轴展开和小人站定之后才浮出来 */
+#intro .scrollBubble{opacity:0;transform-box:view-box;transform-origin:760px 214px;
+  transform:translateY(10px) scale(.92);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.85,.3,1);pointer-events:none}
+#intro .scrollBubble.show{opacity:1;transform:translateY(0) scale(1)}
+#intro .scrollBubble .bbBg,#intro .scrollBubble .bbTail{fill:#f2e6cf;stroke:var(--in-c-ink);stroke-width:2}
+#intro .scrollBubble .bbTxt{fill:var(--in-c-ink);font-family:"Noto Sans SC","Zen Maru Gothic",sans-serif;font-weight:900;font-size:16px;letter-spacing:.4px}
+/* hallWrap 整层默认不吃事件，只把卷轴单独放出来 */
+#intro .hallWrap.ready #scrollG{pointer-events:auto;cursor:pointer}
+/* 点击后全屏闪黑，黑到底再揭幕 */
+#intro .flashBlack{position:absolute;inset:0;background:#080b12;opacity:0;pointer-events:none;z-index:20;transition:opacity .34s ease}
+#intro .flashBlack.on{opacity:1}
 /* ===== 竖屏画幅：手机浏览器适配 ===== */
 #intro .footScrim{position:absolute;left:0;right:0;bottom:0;height:15%;z-index:4;pointer-events:none;opacity:0;
   background:linear-gradient(to top,rgba(9,13,24,.94) 0%,rgba(9,13,24,.6) 45%,rgba(9,13,24,0) 100%);
@@ -2335,6 +2360,24 @@ footer .f-ghost{
         <path class="flame" d="M1040 284 Q1048 294 1040 304 Q1032 294 1040 284 Z"/>
         <path class="flame f2" d="M1040 292 Q1043.5 296.5 1040 301.5 Q1036.5 296.5 1040 292 Z"/>
       </g>
+      <!-- 第二幕：石厅左侧拱门，第一幕的旅人从这里走出来 -->
+      <g class="hallDoor" id="hallDoor">
+        <path class="doorVoid" d="M118 560 L118 392 Q205 306 292 392 L292 560 Z"/>
+        <path class="doorGlow" d="M126 558 L126 396 Q205 318 284 396 L284 558 Z"/>
+        <path d="M110 560 L110 390 Q205 296 300 390 L300 560" fill="none" stroke="var(--in-c-ink)" stroke-width="3"/>
+      </g>
+      <g class="hallWalker" id="hallWalker">
+        <g class="bob">
+          <path class="wkF" d="M0 -21.5 C 3.2 -21.5 5 -19 5 -16.4 C 5 -15 4.4 -13.9 3.6 -13.2 C 5 -12.2 5.6 -10 5.6 -7.6 L 5.9 -1.6 L -5.9 -1.6 L -5.6 -7.6 C -5.6 -10 -5 -12.2 -3.6 -13.2 C -4.4 -13.9 -5 -15 -5 -16.4 C -5 -19 -3.2 -21.5 0 -21.5 Z"/>
+          <rect class="wkF" x="-5.8" y="-13.2" width="11.6" height="9.8" rx="2.6"/>
+          <rect class="wkF" x="-5.2" y="-16.4" width="10.4" height="3.6" rx="1.8"/>
+          <rect class="wkR" x="-5.8" y="-13.2" width="11.6" height="9.8" rx="2.6" fill="none" stroke-width="1"/>
+          <path class="wkR" d="M-5.2 -14.6 L5.2 -14.6" fill="none" stroke-width="1"/>
+          <path class="wkS legL" d="M-2 -1 L -3.2 6" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="wkS legR" d="M2 -1 L 3.2 5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="wkR" d="M0 -21.5 C 3.2 -21.5 5 -19 5 -16.4" fill="none" stroke-width="1.2"/>
+        </g>
+      </g>
       <!-- 漂浮的魔法卷轴：横向徐徐展开，卷中是无人能读懂的铭文 -->
       <g class="scroll" id="scrollG">
         <g id="scrollZoom">
@@ -2367,10 +2410,18 @@ footer .f-ghost{
           <circle class="rodCap" cx="872.5" cy="242" r="8" stroke-width="2"/>
           <circle class="rodCap" cx="872.5" cy="458" r="8" stroke-width="2"/>
         </g>
+        <rect class="scrollHit" x="628" y="228" width="264" height="244" fill="transparent" pointer-events="all"/>
+        </g>
         </g>
       </g>
+    <!-- 卷轴展开后浮出的提问气泡 -->
+    <g class="scrollBubble" id="scrollBubble">
+      <path class="bbTail" d="M748 222 L760 238 L772 222 Z"/>
+      <rect class="bbBg" x="670" y="176" width="180" height="48" rx="15"/>
+      <text class="bbTxt" x="760" y="207" text-anchor="middle">这是什么？点击查看</text>
     </g>
-  </svg>
+  </g>
+</svg>
   </div>
   <div class="footScrim" aria-hidden="true"></div>
   <div data-page-node-id="Bnqy2FpNRTJmiQ4aQNC0sA" class="ui">
@@ -2378,6 +2429,7 @@ footer .f-ghost{
   </div>
   <button data-page-node-id="FrzpKe6axngVmuHNnJ5ZZJ" class="themeToggle" id="themeBtn" title="切换白天/夜晚视图（18:00 后默认夜晚）"><!--pnid:ZhKzK6VD9DA9LEtiw0714h-->白 天</button>
   <button class="intro-skip" id="introSkip" type="button" aria-label="跳过开场动画">跳过 ›</button>
+  <div class="flashBlack" id="flashBlack" aria-hidden="true"></div>
 </div>
 <!--pnid:Vn4CfNv7IxqdMjMBKMVyHa--><!-- 幽灵字 --><!--pnid:PycgnaV4kCd5nKSrPK38q1--><!-- 幽灵字 -->
 <div data-page-node-id="NLV8XDnLlLF3U0bhwuCurd" class="ghost-word" id="ghostWord"><span data-page-node-id="0624uYrDIrH0ZBW57HvPaO" class="gw-inner" id="ghostInner"><!--pnid:qJNW7nUyG5s1l8vJ7iP5ey-->ALL OUT</span></div>
@@ -5338,57 +5390,82 @@ function showExploreNote(id, custom){
     });
   })();
 
+  var hallWalker = document.getElementById("hallWalker");
+  var hallDoor = document.getElementById("hallDoor");
+  var scrollBubble = document.getElementById("scrollBubble");
+  var flashBlack = document.getElementById("flashBlack");
+  var scrollChosen = false, scrollPromptReady = false;
+
+  /* 小人站定 + 卷轴展开后才把「点击查看」放出来 */
+  function showScrollPrompt(){
+    if (scrollChosen || revealed || introSkipped) return;
+    scrollPromptReady = true;
+    hallWrap.classList.add("ready");
+    if (scrollBubble) scrollBubble.classList.add("show");
+  }
+
+  /* 点卷轴：镜头拉近 → 全屏闪黑 → 揭幕进站。不再自动揭幕。 */
+  function enterScroll(){
+    if (scrollChosen || revealed || introSkipped || !scrollPromptReady) return;
+    scrollChosen = true; scrollPromptReady = false;
+    if (scrollBubble) scrollBubble.classList.remove("show");
+    hallWrap.classList.remove("ready");
+    scrollG.classList.add("spin");
+    function flashAndReveal(){
+      if (reducedMotion || !flashBlack){ revealSite(); return; }
+      flashBlack.classList.add("on");
+      setTimeout(revealSite, 340);
+    }
+    if (reducedMotion){ flashAndReveal(); return; }
+    hall.classList.add("dive"); hallWrap.classList.add("zoom");
+    var zg = document.getElementById("scrollZoom");
+    var settled = false;
+    function once(){ if(settled) return; settled = true; flashAndReveal(); }
+    if (zg) zg.addEventListener("transitionend", function(e){
+      if (e.target === zg && e.propertyName === "transform") once();
+    });
+    setTimeout(once, 1700);
+  }
+  if (scrollG) scrollG.addEventListener("click", enterScroll);
+
   introStart.addEventListener("click", function(){
-    if (introSkipped || intro.classList.contains('departing') || intro.classList.contains('done')) return;
-    /* 音乐就在这一下起播。
-       这一下是真实用户手势，浏览器的自动播放策略一定放行，不用再赌静音起播；
-       而且一律从第 0 秒开始 —— 进站那 9 秒的开场全用来预载，点下去就是第一秒。
-       放在最前面：后面那串 setTimeout 会把转场推到 9 秒后，音乐不能等。 */
+    if (introSkipped || intro.classList.contains("departing") || intro.classList.contains("done")) return;
+    /* 音乐就在这一下起播：真实用户手势，浏览器一定放行，且从第 0 秒开始。 */
     bgmStartFromTop();
     introStart.disabled = true;
-    intro.classList.add('departing');
-    /* 转场时间轴。整体比原来快约四分之一（原来是 550/800/1500/3600/5400/6100/6500）。
-       四处缩放过渡的时长在 CSS 里同步压过，两边必须一起改：
-       时间轴提前了、过渡还按老时长走，幕布就会在卷轴还没缩完的时候盖上来。 */
-    setTimeout(function(){ portal.classList.add('on'); }, 420);       // 城门魔法阵点亮
-    setTimeout(function(){                                            // 门内火光增强
-      var gg = document.getElementById('gateGlowC'), sp = document.getElementById('spill');
-      if (gg) gg.setAttribute('opacity', '.6');
-      if (sp) sp.setAttribute('opacity', '.24');
+    intro.classList.add("departing");
+    setTimeout(function(){ portal.classList.add("on"); }, 420);
+    setTimeout(function(){
+      var gg = document.getElementById("gateGlowC"), sp = document.getElementById("spill");
+      if (gg) gg.setAttribute("opacity", ".6");
+      if (sp) sp.setAttribute("opacity", ".24");
     }, 610);
     setTimeout(function(){
-      hallWrap.classList.add('on');                                   // 入石厅
+      hallWrap.classList.add("on");
       if (reducedMotion){
-        hall.style.transform = 'translate(-160px,-12.5px)';           // 无障碍：直接停在卷轴前
-        scrollG.classList.add('unroll', 'alive');
-        setTimeout(revealSite, 800);
+        hall.style.transform = "translate(-160px,-12.5px)";
+        scrollG.classList.add("unroll", "alive");
+        if(hallDoor) hallDoor.classList.add("lit");
+        if(hallWalker){ hallWalker.classList.add("enter","stop"); hallWalker.style.transform="translate(660px,560px)"; }
+        showScrollPrompt();
         return;
       }
-      hall.classList.add('pan');                                      // 镜头右移，卷轴入画
+      hall.classList.add("pan");
     }, 1150);
     if (reducedMotion) return;
-    setTimeout(function(){ scrollG.classList.add('unroll'); }, 2760); // 卷轴横向徐徐展开
-    setTimeout(function(){ scrollG.classList.add('alive'); }, 4140);  // 柔光点亮，看清铭文
-    setTimeout(function(){ scrollG.classList.add('spin'); }, 4680);   // 漩涡显现并加速扭转
-    setTimeout(function(){ hall.classList.add('dive'); hallWrap.classList.add('zoom'); }, 4980);      // 镜头旋入卷中（吸入感）
-    /* 揭幕不能死等一个固定数：机器一慢，CSS 还没缩完就切页，
-       主页先出来、卷轴还挂在上头——这就是「转场动画丢失」。
-       现在等 transform 真正过渡结束，再留一口气；另设兜底防卡死。 */
-    (function(){
-      var zg = document.getElementById('scrollZoom');
-      var settled = false;
-      function settle(){
-        if(settled) return;
-        settled = true;
-        /* 缩放刚停、漩涡还在加速转，幕布立刻接上——中间不留空拍，
-           观感是「被旋进去」而不是「放大了，站住，再切页」。 */
-        setTimeout(revealSite, 80);
-      }
-      if(zg) zg.addEventListener('transitionend', function(e){
-        if(e.target === zg && e.propertyName === 'transform') settle();
-      });
-      setTimeout(settle, 7500);
-    })();
+    /* 镜头右移 1.6s 到位后，门亮起，小人从门里走出来 */
+    setTimeout(function(){
+      if(hallDoor) hallDoor.classList.add("lit");
+      if(hallWalker) hallWalker.classList.add("enter","walk");
+    }, 2760);
+    /* 走 1.5s 到卷轴前站定，然后卷轴才像之前那样徐徐展开 */
+    setTimeout(function(){
+      if(hallWalker) hallWalker.classList.add("stop");
+      scrollG.classList.add("unroll");
+    }, 4260);
+    setTimeout(function(){ scrollG.classList.add("alive"); }, 5600);
+    setTimeout(showScrollPrompt, 6100);
+    /* 后面不再排自动揭幕：停在卷轴这里，等访客点。跳过按钮仍然随时可用。 */
   });
   /* 回车快捷进入 */
   document.addEventListener("keydown", function(e){
