@@ -54,14 +54,11 @@
 (function(){
   try{
     var shell = /QQBrowser|MQQBrowser|Quark|UCBrowser|UBrowser|Thunder|XWEB|MicroMessenger|HuaweiBrowser|MiuiBrowser/i.test(navigator.userAgent);
-    if(!shell && matchMedia("(prefers-reduced-motion: reduce)").matches){
-      document.documentElement.classList.add("rm-intro");
-    }
+    /* [2026-12-08] 停用系统 reduce 联动：作品集需在访客任意设备上呈现完整开场动效。
+       原逻辑：系统开启「减少动态效果」时加 rm-intro，跳过推近/横移/卷轴展开/漩涡吸入。 */
     /* 全站统一走这个判定，别再各自去问 matchMedia。
        下面开场引擎只用它决定「要不要跳过整段转场」。 */
-    window.__rmIntro = function(){
-      return document.documentElement.classList.contains("rm-intro");
-    };
+    window.__rmIntro = function(){ return false; };
   }catch(e){}
 })();
 </script>
@@ -816,7 +813,7 @@ html.wx-lite .shot:hover{transform:none;}
    这个类由 head 里那段脚本决定：真 Chrome / Safari 用户设了「减弱动态效果」才加；
    QQ / UC / 夸克 / 迅雷 / 微信这些套壳一律不加 —— 它们会把 reduce 当默认值报，
    一加开场就整段跳到完成态，等于开场被吞掉。 */
-@media (prefers-reduced-motion:reduce){
+@media not all{
   html.rm-intro #intro .duskGlow,
   html.rm-intro #intro .rays,
   html.rm-intro #intro .bird,
@@ -1267,7 +1264,7 @@ min-height:min(88vh,840px);display:flex;flex-direction:column;justify-content:ce
   75%{transform:translateY(-7px) rotate(0deg);}
   100%{transform:translateY(0) rotate(-3deg);}
 }
-@media (prefers-reduced-motion: reduce){.em-hero.walk{transition:none;}.hero-walk.going{animation:none;}}
+@media not all{.em-hero.walk{transition:none;}.hero-walk.going{animation:none;}}
 .hero-walk{animation:emBob 3.2s ease-in-out infinite;}
 @keyframes emBob{50%{transform:translateY(-6px);}}
 .em-caption{
@@ -1275,7 +1272,7 @@ min-height:min(88vh,840px);display:flex;flex-direction:column;justify-content:ce
   border-top:2px dashed rgba(107,83,53,.35);padding-top:11px;position:relative;z-index:1;
 }
 .em-caption b{color:#c96f4a;font-weight:900;}
-@media (prefers-reduced-motion: reduce){
+@media not all{
   .em-compass,.hero-walk,.em-trail{animation:none;}
   .em-trail{stroke-dashoffset:0;}
 }
@@ -1307,7 +1304,7 @@ min-height:min(88vh,840px);display:flex;flex-direction:column;justify-content:ce
   background:var(--c2);border:2px solid var(--ink);border-radius:8px;padding:2px 8px;
 }
 .explore-toast .et-txt{line-height:1.45;}
-@media (prefers-reduced-motion: reduce){.explore-toast{transition:none;}}
+@media not all{.explore-toast{transition:none;}}
 /* hero 探险手记 */
 .hero-note{
   max-width:none;margin:0 0 14px;font-weight:500;font-size:13.5px;line-height:1.7;
@@ -1336,7 +1333,7 @@ nav{
   will-change:transform;
 }
 nav.nav-hide{transform:translateY(-110%);}
-@media (prefers-reduced-motion: reduce){
+@media not all{
   nav{transition:none;}
 }
 /* 触屏设备无 hover：deck 角标常驻卡内，避免被裁切 */
@@ -1382,7 +1379,7 @@ nav.nav-hide{transform:translateY(-110%);}
 .more-panel[hidden]{display:none;}
 .more-panel.in{animation:moreIn .55s cubic-bezier(.2,.8,.3,1) both;}
 @keyframes moreIn{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
-@media (prefers-reduced-motion: reduce){
+@media not all{
   .more-panel.in{animation:none;}
   .more-btn,.more-btn .m-arr{transition:none;}
 }
@@ -1603,7 +1600,7 @@ nav.nav-hide{transform:translateY(-110%);}
 /* 地图上的路：探明越多越亮，但只加辉光不动原色 */
 .em-canvas[data-lit="2"] .em-trail{filter:drop-shadow(0 0 3px rgba(226,164,86,.55));}
 .em-canvas[data-lit="3"] .em-trail{filter:drop-shadow(0 0 6px rgba(255,196,110,.85));}
-@media (prefers-reduced-motion: reduce){
+@media not all{
   .em-canvas[data-lit="3"]::after{animation:none;}
   .em-node.visited .em-halo{animation:none;opacity:.34;}
 }
@@ -1863,7 +1860,7 @@ footer .f-ghost{
 }
 
 /* ============ 动效降级（尊重系统减少动态偏好） ============ */
-@media (prefers-reduced-motion: reduce){
+@media not all{
   .grain::before,.marquee-track,.hero-kicker .dot,.sfx,.sound-toggle.on .eq i{animation:none !important;}
   .rv{opacity:1 !important;transform:none !important;transition:none !important;}
   .wipe{display:none !important;}
@@ -1934,7 +1931,7 @@ footer .f-ghost{
 @keyframes megaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes megaPulse{0%,100%{opacity:.72}50%{opacity:1}}
 @keyframes megaDust{0%,100%{transform:translate3d(0,0,0);opacity:.26}50%{transform:translate3d(12px,-30px,0);opacity:.62}}
-@media (prefers-reduced-motion: reduce){.mega-bg *{animation:none!important}}
+@media not all{.mega-bg *{animation:none!important}}
 
 /* ============ v24：手机端头部整理（一行控制 + 一行可横滑导航） ============ */
 /* ============ 标题「手绘成形」动画 ============
@@ -5488,7 +5485,7 @@ function showExploreNote(id, custom){
 
   window.__sketch=function(el){
     if(!el||el.dataset.skDone) return;
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ el.dataset.skDone="1"; return; }
+    /* [2026-12-08] 手绘扫描动画不再随系统 reduce 跳过 */
     el.dataset.skDone="1";
     if(el.dataset.skIO){ el.removeAttribute("data-sk-io"); }
     ensureFilter();
