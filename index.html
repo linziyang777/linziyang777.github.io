@@ -865,14 +865,15 @@ html.wx-lite .shot:hover{transform:none;}
 .next-fab .nf-arrow{font-size:24px;line-height:1;margin-top:2px;}
 /* 12px 时「AI 产品开发」这六个字宽 62px，圆在那一行的弦宽只有 64，
    差一点就被弧线切掉；收到 11px 稳稳落在里面。 */
-.next-fab .nf-to{font-family:"Zen Maru Gothic","Noto Sans SC";font-weight:900;font-size:11px;letter-spacing:0;margin-top:1px;max-width:100%;}
+.next-fab .nf-to{font-family:"Zen Maru Gothic","Noto Sans SC";font-weight:900;font-size:11px;letter-spacing:0;margin-top:1px;line-height:1.1;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
 @media (max-width:560px){
   /* 手机端：NEXT 章节钮减重，少遮内容 */
   .next-fab{width:56px;height:56px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));opacity:.94;}
-  /* 手机端只留 NEXT + 箭头：圆直径 56，弦宽装不下「AI 产品开发」六个字，
-     硬塞就会被弧线切掉一条边。去哪儿点一下就知道了，标签留给桌面。 */
-  .next-fab .nf-to{display:none;}
-  .next-fab .nf-arrow{font-size:16px;}
+  /* 手机上也保留目的地标签，但三行一起缩：字号小到能落进弦宽内。
+     不换行是关键——一换行就会把 NEXT 和箭头一起挤出圆外。 */
+  .next-fab .nf-next{font-size:8px;letter-spacing:.14em;}
+  .next-fab .nf-arrow{font-size:17px;margin-top:1px;}
+  .next-fab .nf-to{font-size:8px;max-width:calc(100% - 8px);}
 
   /* 探险手记便签化的手机规则不写在这里：.hero-note 的桌面版定义在本段之后，
      同优先级会把它整段盖掉（padding-right 变 0、左边框 4→3），文字会贴住虚线框。
@@ -895,7 +896,7 @@ html.wx-lite .shot:hover{transform:none;}
   .nav-logo{padding:5px 10px;}
   .sound-toggle{margin-left:auto;padding:5px 10px;font-size:13px;}
   .nav-cv{padding:5px 12px;font-size:14px;}
-.next-fab{width:62px;height:62px;right:14px;bottom:14px;}.next-fab .nf-arrow{font-size:19px;}}
+.next-fab{width:62px;height:62px;right:14px;bottom:14px;}}
 
 /* ============ 声音开关 ============ */
 .sound-toggle{
@@ -4121,6 +4122,8 @@ function setPage(id, instant){
   window.scrollTo({top:0, behavior: first ? "auto" : "smooth"});
   revealScan();
   if(window.__syncNext) window.__syncNext();
+  /* 切页不切歌：音乐若被浏览器按停，这里从原处续上 */
+  if(window.__bgmKeepAlive) window.__bgmKeepAlive();
 }
 
 window.addEventListener("hashchange", function(){
@@ -4745,8 +4748,8 @@ function showExploreNote(id, custom){
 
   var BGM_VOL    = 0.26;        // 目标音量：背景垫乐，压得比较低
   var BGM_OUT    = 3.2;         // 每轮结尾淡出（秒）
-  var BGM_RAMP   = 300;         // 起播 / 解锁 / 恢复时的渐入（毫秒）
-  var BGM_SWITCH = 800;         // 关声音按钮的淡出（毫秒）
+  var BGM_RAMP   = 1200;        // 起播 / 解锁 / 恢复时的渐入（毫秒）——1.2 秒，淡入听得出来
+  var BGM_SWITCH = 1200;        // 关声音按钮的淡出（毫秒）——同样 1.2 秒，收尾不硬切
 
   var bgmGain    = null;        // Web Audio 通道
   var bgmWired   = false;       // 是否已接进 AudioContext
@@ -5133,6 +5136,21 @@ function showExploreNote(id, custom){
 
   window.__bgmStart   = bgmKick;
   window.__bgmFromTop = bgmStartFromTop;
+  /* 切页保活：站内靠 hash 换页，不重新载页，音乐本该一路播到底。
+     但部分浏览器会在 hash 变化 / 窗口失焦时把 audio 按停（实测窗口被遮挡就中招）。
+     这里统一兜底：只要用户还想听、且点过「启程」，就从当前位置续上，不归零。
+     已经在播时直接返回——正常切页连淡入都不会有，是真正的“不中断”；
+     只有确实被停过才走 1.2 秒淡入，避免静默中突然冒出声。 */
+  window.__bgmKeepAlive = function(){
+    if(!bgmWanted || !bgmStarted) return;
+    if(!bgm.paused && !bgm.muted) return;
+    bgmSilent = false;
+    bgm.muted = false;
+    bgmWake();
+    bgmRampStart();
+    var p = bgm.play();
+    if(p && p.catch) p.catch(function(){ bgmArmUnmute(); });
+  };
   window.__bgmInfo = function(){
     return {
       t: +bgm.currentTime.toFixed(2),
@@ -5382,12 +5400,28 @@ function showExploreNote(id, custom){
   var NAMES = {home:"首页", tool:"AI 产品开发", content:"品牌 · 内容运营", data:"数据分析"};
   var nextFab = document.getElementById("nextFab");
   var nextFabTo = document.getElementById("nextFabTo");
+  /* 圆钮标签自适应：四个目的地长短不一（「品牌 · 内容运营」最宽），
+     固定字号会顶出圆外，换行又会把 NEXT 和箭头一起挤出去。
+     这里按圆的可用弦宽把字号压到刚好放得下，始终单行。 */
+  function fitNextLabel(){
+    try{
+      var avail = nextFab.clientWidth - (window.innerWidth <= 560 ? 10 : 14);
+      nextFabTo.style.fontSize = "";
+      var w = nextFabTo.scrollWidth;
+      if(w > avail && w > 0){
+        var base = parseFloat(getComputedStyle(nextFabTo).fontSize) || 11;
+        nextFabTo.style.fontSize = Math.max(7, base * avail / w).toFixed(2) + "px";
+      }
+    }catch(e){}
+  }
   window.__syncNext = function(){
     var i = ORDER.indexOf(current);
     var nxt = ORDER[(i+1) % ORDER.length];
     nextFab.setAttribute("href", "#" + nxt);
     nextFabTo.textContent = NAMES[nxt];
+    fitNextLabel();
   };
+  window.addEventListener("resize", fitNextLabel);
   window.__syncNext();
 
   /* 幽灵字滚动视差（mmp 式沉浸感） */
