@@ -1655,6 +1655,19 @@ nav.nav-hide{transform:translateY(-110%);}
 .game-meta span{font-size:12px;font-weight:800;letter-spacing:1px;border:2px solid var(--ink);border-radius:8px;
   padding:4px 10px;background:var(--bg-soft);}
 .game-cta{display:inline-flex;align-items:center;gap:10px;}
+.game-proof{margin:14px 0 0;font-size:13px;font-weight:800;letter-spacing:.5px;
+  color:rgba(var(--ink-rgb),.62);}
+.game-proof b{color:var(--c1);font-family:"Anton",sans-serif;font-size:15px;letter-spacing:0;
+  margin:0 2px;}
+.game-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:26px 0 4px;}
+.game-stats .gs{background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;
+  padding:12px 10px 10px;text-align:center;box-shadow:0 6px 16px rgba(var(--ink-rgb),.12);}
+.game-stats .gs em{display:block;font-style:normal;font-family:"Anton",sans-serif;
+  font-size:clamp(20px,2.4vw,27px);line-height:1;color:var(--c1);}
+.game-stats .gs span{display:block;margin-top:6px;font-size:11.5px;font-weight:800;
+  letter-spacing:.5px;color:rgba(var(--ink-rgb),.66);}
+@media (max-width:960px){.game-stats{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media (max-width:560px){.game-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .game-tip{margin-top:14px;font-size:12.5px;opacity:.55;font-weight:600;}
 .game-shots{grid-template-columns:1fr 1fr;margin-top:34px;}
 .game-shots .shot:first-child{grid-column:1/-1;}
@@ -3903,14 +3916,23 @@ footer .f-ghost{
   <div class="wrap game-wrap">
     <div class="game-kicker"><i></i>SECRET AREA · 秘境</div>
     <h1 class="game-title">领域展开<em>人外魔境 · 新宿决战</em></h1>
+    <p class="game-proof"><b>全网 2w+</b> 累计游玩 · B站 <b>1.2w</b> · 7 位可操作角色 · 单文件 69.9 MB</p>
     <p class="game-lead">
       五条悟、宿傩、乙骨忧太、虎杖悠仁轮番上场。虚式「茈」的红蓝蓄力、宿傩的「解」「捌」与灶·开、
       乙骨的宇守罗弹与咒力放出、领域展开后的必中判定，还有一套要在 6 秒里点出「人外魔境」的咒力操控——
-      从 v999 打磨到 v1029，70MB 的演出与素材全塞进一个单文件 HTML。这是东坡和足下从零搓出来的同人网页游戏，
+      从 v999 打磨到 v1032，69.9 MB 的演出与素材全塞进一个单文件 HTML。这是东坡和足下从零搓出来的同人网页游戏，
       也是一次「AI Coding 到底能不能做出真东西」的硬碰硬。B 站关注 UP 主，还能解锁「68 年后的虎杖」。
     </p>
+    <div class="game-stats">
+      <div class="gs"><em>2w+</em><span>全网累计游玩</span></div>
+      <div class="gs"><em>1.2w</em><span>B站游玩</span></div>
+      <div class="gs"><em>7</em><span>可操作角色</span></div>
+      <div class="gs"><em>86</em><span>特效种类</span></div>
+      <div class="gs"><em>495</em><span>对白与旁白</span></div>
+      <div class="gs"><em>4.15万</em><span>行手写代码</span></div>
+    </div>
     <div class="game-meta">
-      <span>单人 · 回合制</span><span>v1029 · 单文件 HTML</span><span>B 站 TOY / 网页 / APK</span><span>AI Coding 从 0 到 1</span>
+      <span>单人 · 回合制</span><span>v1032 · 单文件 HTML</span><span>B 站 TOY / 网页 / APK</span><span>AI Coding 从 0 到 1</span>
     </div>
     <a class="btn game-cta" href="https://b23.tv/529YWBp" target="_blank" rel="noopener">
       去 B 站玩 · 关注解锁 68 虎杖
@@ -3929,10 +3951,26 @@ footer .f-ghost{
       <h3>为什么把它藏起来</h3>
       <p>
         因为它跟求职没直接关系——它只是一个人把喜欢的东西认真做完的样子。
-        从 v999 到 v1029，「解」与「捌」的演出重排过，音效换过三轮，四张街景改成墨蓝线稿，
+        从 v999 到 v1032，「解」与「捌」的演出重排过，音效换过三轮，四张街景改成墨蓝线稿，
         B 站关注解锁还踩了一整夜的坑。需求拆解、手感调参、演出节奏、单文件性能取舍，
         和做一个产品没什么两样。差别只在于，这次的血条是他自己画的。
       </p>
+      <h3>它跑出了什么</h3>
+      <p>截至 2026 年 12 月，B站 TOY 版累计游玩 <b>1.2 万次</b>；加上站外链接与 APK 下载，全网 <b>超过 2 万次</b>。
+      对一个零投放、零后端、只靠一个 <code>.html</code> 分发的同人作品，这个量级说明「点开就能玩」这个决定是对的——
+      它把「想玩」和「玩到」之间的距离压到了最短。</p>
+      <p>撑起这 2 万次的是 69.9 MB 单文件里的家底：<b>4.15 万行</b>手写代码、<b>256 个</b>内联素材、
+      <b>7 位</b>可操作角色、<b>86 种</b>特效、<b>495 句</b>对白与旁白。没有框架、没有构建产物、没有服务器，
+      所有东西都在那一个文件里。</p>
+
+      <h3>数字背后我做的三个判断</h3>
+      <p><b>① 分发即产品。</b>目标用户不会为一个小游戏装环境、开服务器，所以载体只能是「双击即玩」：
+      素材 Base64 内联、逻辑零依赖、断网可跑。代价是 69.9 MB 的体积，收益是 2 万次游玩里几乎没有「想玩但打不开」的流失。</p>
+      <p><b>② 把随机摊开给玩家看。</b>BOSS 每回合的出招原本是暗骰，玩家只能挨完才知道。我把随机池提前到玩家回合掷一次并公示为「意图条」——
+      决策从「猜」变成「选」，这是留存曲线里最直接的一次改善。</p>
+      <p><b>③ 反馈落到数值，不落到感觉。</b>音量、音效、按钮、字体全部被翻译成具体数值再改
+      （例如某角色技能音效 0.95 → 0.45，主 BGM 0.46 → 0.62），每版留指纹、可回滚。版本号滚到 v1032，就是这套节奏的产物。</p>
+      <p style="font-size:12px;opacity:.6;margin-top:10px;">数据口径：平台后台的「启动次数」，统计截至 2026-12。</p>
     </div>
     <div class="game-back"><a href="#home">← 回到画卷</a></div>
   </div>
@@ -4115,7 +4153,7 @@ footer .f-ghost{
       <div class="fr-line"><b>实习 · 安永</b><span>品牌传播实习 · 公众号 40+ 篇推文 · 单篇最高 1.1 万阅读 · 消博会项目总曝光 47 万+</span></div>
       <div class="fr-line"><b>内容 · 个人</b><span>个人短视频账号累计播放 25 万+ · 应届生专题新增行家 44/63 人 · 10 人新媒体团队带队经验</span></div>
       <div class="fr-line"><b>竞赛</b><span>「尖烽时刻」全国商业模拟大赛 中国赛区二等奖 · 团队队长 · 主导财务建模与经营决策</span></div>
-      <div class="fr-line"><b>作品</b><span>萌芽运营助手（4 大模块）· 沙盘模拟计算系统 0→1 · 本作品集网站 · 单文件网页游戏「新宿决战」v1029 · B 站可玩</span></div>
+      <div class="fr-line"><b>作品</b><span>萌芽运营助手（4 大模块）· 沙盘模拟计算系统 0→1 · 本作品集网站 · 单文件网页游戏「新宿决战」v1032 · B 站可玩</span></div>
       <div class="fr-line"><b>工具</b><span>AI Agent 搭建 · WorkBuddy · NoCode · Trae · Excel · SQL · 剪映 · 秀米 · 可画</span></div>
       <div class="fr-line"><b>方向</b><span>AI · 产品运营 / 品牌营销 / 用户与内容运营 · 2027 届校招进行中</span></div>
       <div class="fr-quote">凡经他手 · 皆成作品</div>
