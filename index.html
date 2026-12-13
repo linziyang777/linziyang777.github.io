@@ -149,6 +149,14 @@ body[data-page="data"]{
   --glow-rgb:156,106,102; --shadow:0 10px 28px rgba(107,68,64,.16);
   --wash1:#F2DCDA; --wash2:#F0E0C8; --wash3:#E3CFC8;
 }
+/* 秘境页：墨底纸字 + 朱砂点缀，接住游戏本体的黑白漫画质感 */
+body[data-page="game"]{
+  --bg:#101317; --bg-soft:#1c2229; --ink:#ece8de; --ink-rgb:236,232,222; --paper:#1b2128;
+  --c1:#d9483c; --c1-rgb:217,72,60; --c2:#93a8b8;
+  --title:#f4f0e6; --ghost-stroke:rgba(236,232,222,.13); --halftone:rgba(236,232,222,.055);
+  --glow-rgb:217,72,60; --shadow:0 12px 32px rgba(0,0,0,.55);
+  --wash1:#182029; --wash2:#241a1e; --wash3:#18231f;
+}
 /* 手机端不许横向拖动：html 一起裁掉横向溢出，光给 body 设没用——
    手机上只要内容比屏幕宽一点点，浏览器就允许左右拖着看，整个画面跟着偏。
    这里用 clip 而不是 hidden：clip 不会把元素变成滚动容器，
@@ -1632,7 +1640,7 @@ nav.nav-hide{transform:translateY(-110%);}
 }
 
 /* 秘境 · 独立游戏页（不在导航，隐藏彩蛋） */
-.game-wrap{max-width:1040px;padding-top:clamp(120px,12vw,150px);padding-bottom:40px;}
+.game-wrap{max-width:1040px;padding-top:clamp(36px,4vw,56px);padding-bottom:40px;}
 .game-kicker{display:inline-flex;align-items:center;gap:9px;font-family:"Anton",sans-serif;letter-spacing:3px;
   font-size:12.5px;color:var(--c1);border:2.5px solid var(--ink);border-radius:999px;padding:5px 14px;background:var(--paper);}
 .game-kicker i{width:8px;height:8px;border-radius:50%;background:var(--c1);display:block;animation:giPulse 1.8s infinite;}
@@ -1734,13 +1742,15 @@ nav.nav-hide{transform:translateY(-110%);}
 #finSkip:hover{opacity:1;border-color:#fff;}
 
 /* 地图中央的终章印记 */
+/* 按钮铺满画布只为把印章居中，点击必须穿透到地图点位；
+   只有印章本体 .fs-wrap 吃点击——否则三扇门走完后整张地图都点不动。 */
 .finale-seal{position:absolute;inset:0;display:grid;place-items:center;
-  padding:0;border:none;background:none;
-  cursor:pointer;z-index:6;opacity:0;animation:sealIn .9s ease .1s forwards;}
+  padding:0;border:none;background:none;pointer-events:none;
+  z-index:6;opacity:0;animation:sealIn .9s ease .1s forwards;}
 @keyframes sealIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
 /* 印盘直径：屏宽 62% / 上限 320px / 不超过屏高 66%（横屏矮窗口不被裁）。
    内部所有字号与落点一律用 cqw 相对这个直径，任何画幅下比例恒定。 */
-.finale-seal .fs-wrap{position:relative;width:min(320px,62%,66vh);aspect-ratio:1/1;
+.finale-seal .fs-wrap{position:relative;width:min(320px,62%,66vh);aspect-ratio:1/1;pointer-events:auto;cursor:pointer;
   flex:none;display:block;container-type:inline-size;
   --medal:17%;                      /* 内盘起始（直径 = 100% - 2×17% = 66%） */}
 .finale-seal .fs-ring{position:absolute;inset:0;width:100%;height:100%;animation:fsSpin 46s linear infinite;}
@@ -4164,6 +4174,16 @@ function setPage(id, instant){
   if(!PAGES[id]) id = "home";
   if(id === current) return;
   var first = current === "";
+  /* 点位点击靠 __walking 防连点。切页会打断复位的定时器，
+     一旦锁没解开，之后所有点位（包括秘境）都会点不动——这里统一复位。 */
+  document.querySelectorAll(".em-hero").forEach(function(h){
+    h.__walking = false;
+    h.style.transform = "";
+    h.classList.remove("walk");
+    var w = h.querySelector(".hero-walk"); if(w) w.classList.remove("going");
+    var t = h.parentNode ? h.parentNode.querySelector(".em-hero-tag") : null;
+    if(t) t.classList.remove("hide");
+  });
   current = id;
   document.body.setAttribute("data-page", id);
   try { expSet("seen_" + id, 1); } catch(e){}
