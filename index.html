@@ -1134,10 +1134,13 @@ min-height:min(88vh,840px);display:flex;flex-direction:column;justify-content:ce
 /* ============ 章节标题 ============ */
 .sec{padding:clamp(56px,8vw,108px) 0;position:relative;}
 .sec-head{display:flex;align-items:flex-end;gap:18px;margin-bottom:56px;flex-wrap:wrap;}
+/* PROJECT 04/05 的标题夹在同一节里，接在上一个 panel 后面时上下间距会塌成 0，
+   和 01–03 那种「另起一节」的标题节奏不一致。这里补回与 .sec 顶部同一档的留白。 */
+#page-tool .sec-head:not(:first-child){margin-top:clamp(56px,8vw,108px);}
 .sec-title{
   font-weight:900;font-size:clamp(30px,4.4vw,50px);color:var(--title);line-height:1.1;
   text-shadow:0 1px 0 var(--paper),0 8px 20px rgba(var(--glow-rgb),.35);
-  position:relative;padding-left:20px;
+  position:relative;padding-left:20px;text-wrap:balance;
 }
 .sec-title::before{
   content:"";position:absolute;left:0;top:.16em;width:8px;height:.7em;
