@@ -152,6 +152,7 @@ body[data-page="data"]{
 /* 秘境页：墨底纸字 + 朱砂点缀，接住游戏本体的黑白漫画质感 */
 body[data-page="game"]{
   --bg:#101317; --bg-soft:#1c2229; --ink:#ece8de; --ink-rgb:236,232,222; --paper:#1b2128;
+  /* 战斗街景背景：固定铺满视口，低透明度压在页面之下，只游戏页生效，不碰导航栏 */
   --c1:#d9483c; --c1-rgb:217,72,60; --c2:#93a8b8;
   --title:#f4f0e6; --ghost-stroke:rgba(236,232,222,.13); --halftone:rgba(236,232,222,.055);
   --glow-rgb:217,72,60; --shadow:0 12px 32px rgba(0,0,0,.55);
@@ -1640,6 +1641,13 @@ nav.nav-hide{transform:translateY(-110%);}
 }
 
 /* 秘境 · 独立游戏页（不在导航，隐藏彩蛋） */
+body[data-page="game"] #page-game{position:relative;isolation:isolate;}
+body[data-page="game"] #page-game::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url("assets/shinjuku-street.webp") center center/cover no-repeat fixed;
+  opacity:.55;
+}
+@media (max-width:700px){body[data-page="game"] #page-game::before{background-size:auto 100%;opacity:.42;}}
 .game-wrap{max-width:1040px;padding-top:clamp(36px,4vw,56px);padding-bottom:40px;position:relative;}
 /* 68 虎杖头像：只做标题右侧的氛围层，四边羽化后与暗底融在一起，不拦点击也不压正文 */
 .game-wrap{isolation:isolate;}
