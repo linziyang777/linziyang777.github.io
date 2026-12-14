@@ -150,9 +150,9 @@ body[data-page="data"]{
   --wash1:#F2DCDA; --wash2:#F0E0C8; --wash3:#E3CFC8;
 }
 /* 秘境页：墨底纸字 + 朱砂点缀，接住游戏本体的黑白漫画质感 */
-body[data-page="game"]{
+.game-feature{
   --bg:#101317; --bg-soft:#1c2229; --ink:#ece8de; --ink-rgb:236,232,222; --paper:#1b2128;
-  /* 战斗街景背景：固定铺满视口，低透明度压在页面之下，只游戏页生效，不碰导航栏 */
+  /* 战斗街景背景：固定铺满视口，低透明度压在页面之下，只游戏区块生效，不碰导航栏 */
   --c1:#d9483c; --c1-rgb:217,72,60; --c2:#93a8b8;
   --title:#f4f0e6; --ghost-stroke:rgba(236,232,222,.13); --halftone:rgba(236,232,222,.055);
   --glow-rgb:217,72,60; --shadow:0 12px 32px rgba(0,0,0,.55);
@@ -1641,13 +1641,9 @@ nav.nav-hide{transform:translateY(-110%);}
 }
 
 /* 秘境 · 独立游戏页（不在导航，隐藏彩蛋） */
-body[data-page="game"] #page-game{position:relative;isolation:isolate;}
-body[data-page="game"] #page-game::before{
-    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:url("assets/shinjuku-street.webp") center center/cover no-repeat fixed;
-  opacity:.55;
-}
-@media (max-width:700px){body[data-page="game"] #page-game::before{background-size:auto 100%;opacity:.42;}}
+.game-feature{position:relative;isolation:isolate;margin-top:26px;padding:44px 0 8px;border-top:3px solid #4c3a22;
+  background:linear-gradient(rgba(16,19,23,.88),rgba(16,19,23,.88)),url("assets/shinjuku-street.webp") center center/cover no-repeat,#101317;}
+@media (max-width:700px){.game-feature{background:linear-gradient(rgba(16,19,23,.90),rgba(16,19,23,.90)),url("assets/shinjuku-street.webp") center center/cover no-repeat,#101317;}}
 .game-wrap{max-width:1040px;padding-top:clamp(36px,4vw,56px);padding-bottom:40px;position:relative;}
 /* 68 虎杖头像：只做标题右侧的氛围层，四边羽化后与暗底融在一起，不拦点击也不压正文 */
 .game-wrap{isolation:isolate;}
@@ -2650,7 +2646,7 @@ footer .f-ghost{
           <text data-page-node-id="dHHVDC3kZdu21XqwNThTwx" class="em-sub" text-anchor="middle" x="738" y="212"><!--pnid:Xz6lQInffVyX9PT8JjiCEc-->数据分析 CLARITY</text>
         </g>
         <!--pnid:Z2esH1k2SpkEi9B06hdgG2--><!-- 点位 秘境：独立游戏（外链） -->
-        <g data-page-node-id="7xLWypDKKn0ve8vqUo4Gcy" aria-label="前往秘境：独立游戏彩蛋页" class="em-node" data-goto="game" role="link" tabindex="0">
+        <g data-page-node-id="7xLWypDKKn0ve8vqUo4Gcy" aria-label="前往造物工坊：新宿决战游戏" class="em-node" data-goto="tool" data-scroll-to="gameFeature" role="link" tabindex="0">
           <circle data-page-node-id="aToC5LZkxmS53qMDhbM3wK" class="em-halo" cx="662" cy="372" r="30"/>
           <g data-page-node-id="VoKT4GhF4GUDS69yHaeY9W" class="em-stone" transform="translate(662,372)">
             <circle data-page-node-id="UNMm7ecljyJYgUobfXAwvP" fill="var(--c1)" r="14" stroke="#6b5335" stroke-width="3"/>
@@ -3116,6 +3112,79 @@ footer .f-ghost{
         </div>
         <div class="bubble o" style="margin-top:22px">产品的基本功不只在画出界面，更在于把一次模糊的「转型」拆成能评审、能开发、能验证的模块与口径。</div>
       </div>
+
+      <!-- ===== PROJECT 05 · 新宿决战（并入造物坊的第五件作品） ===== -->
+      <div class="sec-head rv">
+        <div>
+          <div class="sec-en">PROJECT 05 · 新宿决战</div>
+          <h2 class="sec-title">领域展开 · 一个人做完的同人网页游戏</h2>
+        </div>
+        <span class="sec-tag">B 站可玩</span>
+      </div>
+      <section class="game-feature" id="gameFeature">
+  <div class="wrap game-wrap">
+    <img class="game-portrait" src="assets/i68-portrait.webp" alt="" aria-hidden="true">
+    <div class="game-kicker"><i></i>AI CODING · 独立游戏</div>
+    <h1 class="game-title">领域展开<em>人外魔境 · 新宿决战</em></h1>
+    <p class="game-proof"><b>全网 2w+</b> 累计游玩 · B站 <b>1.2w</b> · 7 位可操作角色 · 单文件 69.9 MB</p>
+    <p class="game-lead">
+      五条悟、宿傩、乙骨忧太、虎杖悠仁轮番上场。虚式「茈」的红蓝蓄力、宿傩的「解」「捌」与灶·开、
+      乙骨的宇守罗弹与咒力放出、领域展开后的必中判定，还有一套要在 6 秒里点出「人外魔境」的咒力操控——
+      从 v0 打磨到 v1000+，迭代了 1000+ 次，69.9 MB 的演出与素材全部装进一个单文件 HTML。
+      这是一部从零完成的同人网页游戏，也是一次「AI Coding 到底能不能做出真东西」的硬碰硬。
+    </p>
+    <div class="game-stats">
+      <div class="gs"><em>2w+</em><span>全网累计游玩</span></div>
+      <div class="gs"><em>1.2w</em><span>B站游玩</span></div>
+      <div class="gs"><em>7</em><span>可操作角色</span></div>
+      <div class="gs"><em>86</em><span>特效种类</span></div>
+      <div class="gs"><em>495</em><span>对白与旁白</span></div>
+      <div class="gs"><em>4.15万</em><span>行代码</span></div>
+    </div>
+    <div class="game-meta">
+      <span>单人 · 回合制</span><span>v1000+ · 单文件 HTML</span><span>B 站 TOY / 网页 / APK</span><span>AI Coding 从 0 到 1</span>
+    </div>
+    <a class="btn game-cta" href="https://b23.tv/529YWBp" target="_blank" rel="noopener">
+      去 B 站玩
+      <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a class="btn ghost" href="https://jjk-shinjuku-battle-83982.app.workbuddy.host/?sharecode=HV2H7J6CIV" target="_blank" rel="noopener" style="margin-left:10px">浏览器直接玩 ↗</a>
+    <p class="game-tip">主入口在 B 站，网页版和 APK 也可直接打开。游戏内有隐藏角色「68 年后的虎杖」等待解锁。它是造物坊里的第五件作品——从需求拆解到演出节奏，都按做产品的路子走了一遍。</p>
+
+    <div class="shots game-shots">
+      <div class="shot"><img alt="新宿决战 · 标题界面" loading="lazy" decoding="async" src="assets/Ok5MZ1FCElpMeluAKtIY7p.jpg"></div>
+      <div class="shot"><img alt="选人界面 · 术师名簿" loading="lazy" decoding="async" src="assets/game-roster.jpg"></div>
+      <div class="shot"><img alt="战斗结算 · 战报" loading="lazy" decoding="async" src="assets/game-report.jpg"></div>
+    </div>
+
+    <div class="game-note">
+      <h3>为什么做它</h3>
+      <p>
+        因为它跟求职没有直接关系——更像是一个人把喜欢的东西认真做完的样本。权当一次「AI Coding 到底能不能做出真东西」的硬碰硬。
+        从 v0 到 v1000+，1000+ 次迭代里，「解」与「捌」的演出重排过，音效换过三轮，四张街景改成墨蓝线稿，
+        隐藏角色的解锁机制也调了整整一夜。需求拆解、手感调参、演出节奏、单文件性能取舍，
+        和做一个产品没什么两样。差别只在于，所有血条都是手绘的。
+      </p>
+      <h3>它跑出了什么</h3>
+      <p>截至 2026 年 12 月，B站 TOY 版累计游玩 <b>1.2 万次</b>；加上站外链接与 APK 下载，全网 <b>超过 2 万次</b>。
+      对一个零投放、零后端、只靠一个 <code>.html</code> 分发的同人作品，这个量级说明「点开就能玩」这个决定是对的——
+      它把「想玩」和「玩到」之间的距离压到了最短。</p>
+      <p>撑起这 2 万次的是 69.9 MB 单文件里的家底：<b>4.15 万行</b>代码、<b>256 个</b>内联素材、
+      <b>7 位</b>可操作角色、<b>86 种</b>特效、<b>495 句</b>对白与旁白。没有框架、没有构建产物、没有服务器，
+      所有东西都在那一个文件里。</p>
+
+      <h3>数字背后的三个判断</h3>
+      <p><b>① 分发即产品。</b>目标用户不会为一个小游戏装环境、开服务器，所以载体只能是「双击即玩」：
+      素材 Base64 内联、逻辑零依赖、断网可跑。代价是 69.9 MB 的体积，收益是 2 万次游玩里几乎没有「想玩但打不开」的流失。</p>
+      <p><b>② 把随机摊开给玩家看。</b>BOSS 每回合的出招原本是暗骰，玩家只能挨完才知道。设计上将随机池提前到玩家回合掷一次，并公示为「意图条」——
+      决策从「猜」变成「选」，这是留存曲线里最直接的一次改善。</p>
+      <p><b>③ 反馈落到数值，不落到感觉。</b>音量、音效、按钮、字体全部被翻译成具体数值再改
+      （例如某角色技能音效 0.95 → 0.45，主 BGM 0.46 → 0.62），每版留指纹、可回滚。版本号迭代到 1000+，就是这套节奏的产物。</p>
+      <p style="font-size:12px;opacity:.6;margin-top:10px;">数据口径：平台后台的「启动次数」，统计截至 2026-12。</p>
+    </div>
+  </div>
+      </section>
+
       <div data-page-node-id="IbQN0yLXAqfFaScoRBp1jx" class="exp-map">
     <div data-page-node-id="9nvI2GepU5LMk1T1QCv3jE" class="em-head">
       <span data-page-node-id="IW4isZlZJzTLwTlZTDVNUf" aria-hidden="true" class="em-compass">
@@ -3241,7 +3310,7 @@ footer .f-ghost{
           <text data-page-node-id="1lRFLy40qCZ77X8am6hby1" class="em-sub" text-anchor="middle" x="738" y="212"><!--pnid:TdSowGdhbc0wq04MPRcAEU-->数据分析 CLARITY</text>
         </g>
         <!--pnid:OsTB0uXQQe8VoPk6UaH3cU--><!-- 点位 秘境：独立游戏（外链） -->
-        <g data-page-node-id="yTBehWAB9bWfgSi9FwprOP" aria-label="前往秘境：独立游戏彩蛋页" class="em-node" data-goto="game" role="link" tabindex="0">
+        <g data-page-node-id="yTBehWAB9bWfgSi9FwprOP" aria-label="前往造物工坊：新宿决战游戏" class="em-node" data-goto="tool" data-scroll-to="gameFeature" role="link" tabindex="0">
           <circle data-page-node-id="6IlU04PCDz3DjbVuAOnlyW" class="em-halo" cx="662" cy="372" r="30"/>
           <g data-page-node-id="4dqx1nO6HE09J9WGnxIx6n" class="em-stone" transform="translate(662,372)">
             <circle data-page-node-id="N91b526hzqn1Scf7q5t0VO" fill="var(--c1)" r="14" stroke="#6b5335" stroke-width="3"/>
@@ -3532,7 +3601,7 @@ footer .f-ghost{
           <text data-page-node-id="m3jV9fAJKBn8DvNIFvoIKT" class="em-sub" text-anchor="middle" x="738" y="212"><!--pnid:KhuiIrW4buRPpUqiea98OP-->数据分析 CLARITY</text>
         </g>
         <!--pnid:uSTMjdslEhgQZjbEbTAZGk--><!-- 点位 秘境：独立游戏（外链） -->
-        <g data-page-node-id="ZMYtI2JKbRMuLQDQF512lg" aria-label="前往秘境：独立游戏彩蛋页" class="em-node" data-goto="game" role="link" tabindex="0">
+        <g data-page-node-id="ZMYtI2JKbRMuLQDQF512lg" aria-label="前往造物工坊：新宿决战游戏" class="em-node" data-goto="tool" data-scroll-to="gameFeature" role="link" tabindex="0">
           <circle data-page-node-id="Ahx9Hi6N0FVzJUyvhUESLD" class="em-halo" cx="662" cy="372" r="30"/>
           <g data-page-node-id="e9VUjVWxyeAJ5R1SubWrQR" class="em-stone" transform="translate(662,372)">
             <circle data-page-node-id="dqjijnu9AOIuaWVg7JfQmm" fill="var(--c1)" r="14" stroke="#6b5335" stroke-width="3"/>
@@ -3901,7 +3970,7 @@ footer .f-ghost{
           <text data-page-node-id="JeSWAc9szFfylgZjoK3cdZ" class="em-sub" text-anchor="middle" x="738" y="212"><!--pnid:IdIKJI4gCsPax1cZRZuVbc-->数据分析 CLARITY</text>
         </g>
         <!--pnid:7M21m08fcdd2vSCH7J7fBl--><!-- 点位 秘境：独立游戏（外链） -->
-        <g data-page-node-id="zQeAlwF0rqZj95EEaP01gq" aria-label="前往秘境：独立游戏彩蛋页" class="em-node" data-goto="game" role="link" tabindex="0">
+        <g data-page-node-id="zQeAlwF0rqZj95EEaP01gq" aria-label="前往造物工坊：新宿决战游戏" class="em-node" data-goto="tool" data-scroll-to="gameFeature" role="link" tabindex="0">
           <circle data-page-node-id="QztfaDt194RloOVTZnlIQj" class="em-halo" cx="662" cy="372" r="30"/>
           <g data-page-node-id="KlQIwubgEZbSMiIaiQwxpI" class="em-stone" transform="translate(662,372)">
             <circle data-page-node-id="uDKURp5q67w4DvzEhiuErR" fill="var(--c1)" r="14" stroke="#6b5335" stroke-width="3"/>
@@ -3933,71 +4002,6 @@ footer .f-ghost{
   </div>
 </section>
 
-<!--pnid:xGamePage01--><!-- ================= 秘境 · 独立游戏（隐藏彩蛋，不进导航） ================= -->
-<section data-page-node-id="xGameSection01" class="page" id="page-game">
-  <div class="wrap game-wrap">
-    <img class="game-portrait" src="assets/i68-portrait.webp" alt="" aria-hidden="true">
-    <div class="game-kicker"><i></i>SECRET AREA · 秘境</div>
-    <h1 class="game-title">领域展开<em>人外魔境 · 新宿决战</em></h1>
-    <p class="game-proof"><b>全网 2w+</b> 累计游玩 · B站 <b>1.2w</b> · 7 位可操作角色 · 单文件 69.9 MB</p>
-    <p class="game-lead">
-      五条悟、宿傩、乙骨忧太、虎杖悠仁轮番上场。虚式「茈」的红蓝蓄力、宿傩的「解」「捌」与灶·开、
-      乙骨的宇守罗弹与咒力放出、领域展开后的必中判定，还有一套要在 6 秒里点出「人外魔境」的咒力操控——
-      从 v0 打磨到 v1000+，迭代了 1000+ 次，69.9 MB 的演出与素材全部装进一个单文件 HTML。
-      这是一部从零完成的同人网页游戏，也是一次「AI Coding 到底能不能做出真东西」的硬碰硬。
-    </p>
-    <div class="game-stats">
-      <div class="gs"><em>2w+</em><span>全网累计游玩</span></div>
-      <div class="gs"><em>1.2w</em><span>B站游玩</span></div>
-      <div class="gs"><em>7</em><span>可操作角色</span></div>
-      <div class="gs"><em>86</em><span>特效种类</span></div>
-      <div class="gs"><em>495</em><span>对白与旁白</span></div>
-      <div class="gs"><em>4.15万</em><span>行代码</span></div>
-    </div>
-    <div class="game-meta">
-      <span>单人 · 回合制</span><span>v1000+ · 单文件 HTML</span><span>B 站 TOY / 网页 / APK</span><span>AI Coding 从 0 到 1</span>
-    </div>
-    <a class="btn game-cta" href="https://b23.tv/529YWBp" target="_blank" rel="noopener">
-      去 B 站玩
-      <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
-    <a class="btn ghost" href="https://jjk-shinjuku-battle-83982.app.workbuddy.host/?sharecode=HV2H7J6CIV" target="_blank" rel="noopener" style="margin-left:10px">浏览器直接玩 ↗</a>
-    <p class="game-tip">主入口在 B 站，网页版和 APK 也可直接打开。游戏内有隐藏角色「68 年后的虎杖」等待解锁。这一页没有放进导航——能翻到这里，说明已经点过地图上的每个红叉。</p>
-
-    <div class="shots game-shots">
-      <div class="shot"><img alt="新宿决战 · 标题界面" loading="lazy" decoding="async" src="assets/Ok5MZ1FCElpMeluAKtIY7p.jpg"></div>
-      <div class="shot"><img alt="选人界面 · 术师名簿" loading="lazy" decoding="async" src="assets/game-roster.jpg"></div>
-      <div class="shot"><img alt="战斗结算 · 战报" loading="lazy" decoding="async" src="assets/game-report.jpg"></div>
-    </div>
-
-    <div class="game-note">
-      <h3>为什么把它藏起来</h3>
-      <p>
-        因为它跟求职没有直接关系——更像是一个人把喜欢的东西认真做完的样本。
-        从 v0 到 v1000+，1000+ 次迭代里，「解」与「捌」的演出重排过，音效换过三轮，四张街景改成墨蓝线稿，
-        隐藏角色的解锁机制也调了整整一夜。需求拆解、手感调参、演出节奏、单文件性能取舍，
-        和做一个产品没什么两样。差别只在于，所有血条都是手绘的。
-      </p>
-      <h3>它跑出了什么</h3>
-      <p>截至 2026 年 12 月，B站 TOY 版累计游玩 <b>1.2 万次</b>；加上站外链接与 APK 下载，全网 <b>超过 2 万次</b>。
-      对一个零投放、零后端、只靠一个 <code>.html</code> 分发的同人作品，这个量级说明「点开就能玩」这个决定是对的——
-      它把「想玩」和「玩到」之间的距离压到了最短。</p>
-      <p>撑起这 2 万次的是 69.9 MB 单文件里的家底：<b>4.15 万行</b>代码、<b>256 个</b>内联素材、
-      <b>7 位</b>可操作角色、<b>86 种</b>特效、<b>495 句</b>对白与旁白。没有框架、没有构建产物、没有服务器，
-      所有东西都在那一个文件里。</p>
-
-      <h3>数字背后的三个判断</h3>
-      <p><b>① 分发即产品。</b>目标用户不会为一个小游戏装环境、开服务器，所以载体只能是「双击即玩」：
-      素材 Base64 内联、逻辑零依赖、断网可跑。代价是 69.9 MB 的体积，收益是 2 万次游玩里几乎没有「想玩但打不开」的流失。</p>
-      <p><b>② 把随机摊开给玩家看。</b>BOSS 每回合的出招原本是暗骰，玩家只能挨完才知道。设计上将随机池提前到玩家回合掷一次，并公示为「意图条」——
-      决策从「猜」变成「选」，这是留存曲线里最直接的一次改善。</p>
-      <p><b>③ 反馈落到数值，不落到感觉。</b>音量、音效、按钮、字体全部被翻译成具体数值再改
-      （例如某角色技能音效 0.95 → 0.45，主 BGM 0.46 → 0.62），每版留指纹、可回滚。版本号迭代到 1000+，就是这套节奏的产物。</p>
-      <p style="font-size:12px;opacity:.6;margin-top:10px;">数据口径：平台后台的「启动次数」，统计截至 2026-12。</p>
-    </div>
-    <div class="game-back"><a href="#home">← 回到画卷</a></div>
-  </div>
-</section>
 
 </main>
 
@@ -4226,8 +4230,7 @@ var PAGES = {
   home:    { ghost: "ALL IN", wipe: "UNFOLD!",   sub: "EXPLORER'S LOG · 回到巨构入口", note: "你回到了巨构入口。手记仍待续写。" },
   tool:    { ghost: "FORGE",   wipe: "SET OUT!",   sub: "EXPLORER'S LOG · 前往造物工坊", note: "你抵达了造物工坊——工具与系统在此锻造。" },
   content: { ghost: "ECHO",   wipe: "DISCOVER!",  sub: "EXPLORER'S LOG · 前往传声钟塔", note: "你抵达了传声钟塔——内容与声量在此生长。" },
-  data:    { ghost: "CLARITY", wipe: "DECIPHER!",  sub: "EXPLORER'S LOG · 前往观星台", note: "你抵达了观星台——数字在此开口说话。" },
-  game:    { ghost: "SECRET",  wipe: "OPEN!",      sub: "EXPLORER'S LOG · 秘境 · 独立游戏",   note: "你推开了秘境的门——里面藏着一款一个人做完的游戏。" }
+  data:    { ghost: "CLARITY", wipe: "DECIPHER!",  sub: "EXPLORER'S LOG · 前往观星台", note: "你抵达了观星台——数字在此开口说话。" }
 };
 var ghostWord = document.getElementById("ghostWord");
 var ghostInner = document.getElementById("ghostInner");
@@ -4282,7 +4285,14 @@ function setPage(id, instant){
     /* 内页标题组：切页瞬间起笔，画入正好藏在转场卷轴后面，揭开来线稿已在沸腾 */
     if(window.__revealed && window.__sketchPage) window.__sketchPage(id);
     window.__wsVisit && window.__wsVisit(id);
-  window.scrollTo({top:0, behavior: first ? "auto" : "smooth"});
+  var scrollTarget = window.__scrollAfterNav;
+  window.__scrollAfterNav = "";
+  if(scrollTarget && document.getElementById(scrollTarget)){
+    var st = document.getElementById(scrollTarget);
+    setTimeout(function(){ st.scrollIntoView({behavior: first ? "auto" : "smooth", block:"start"}); }, 620);
+  } else {
+    window.scrollTo({top:0, behavior: first ? "auto" : "smooth"});
+  }
   revealScan();
   if(window.__syncNext) window.__syncNext();
   /* 切页不切歌：音乐若被浏览器按停，这里从原处续上 */
@@ -4290,7 +4300,9 @@ function setPage(id, instant){
 }
 
 window.addEventListener("hashchange", function(){
-  setPage(location.hash.replace("#","") || "home");
+  var h = location.hash.replace("#","") || "home";
+  if(h === "game"){ h = "tool"; window.__scrollAfterNav = "gameFeature"; }
+  setPage(h);
 });
 
 /* ============ 滚动显现 ============ */
@@ -4491,6 +4503,7 @@ function showExploreNote(id, custom){
         }
       }
       function go(){
+        var anchorTo = n.getAttribute("data-scroll-to") || "";
         if(n.getAttribute("data-ext")){
           window.open(to, "_blank", "noopener");
           return;
@@ -4512,6 +4525,7 @@ function showExploreNote(id, custom){
             hero.style.transform = "translate(" + parseFloat(m[1]) + "px," + (parseFloat(m[2]) + 24) + "px)";
             setTimeout(function(){
               if(walk) walk.classList.remove("going");
+              window.__scrollAfterNav = anchorTo;
               location.hash = "#" + to;
               /* 等翻页幕布盖住之后再让人物归位：下次回到这张图，仍从出发点走 */
               setTimeout(function(){
