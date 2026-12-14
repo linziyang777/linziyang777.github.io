@@ -66,7 +66,7 @@
 <meta data-page-node-id="2aJivisi3zHZiYliqwQvsc" charset="UTF-8">
 <meta data-page-node-id="nov7lrimEo7WwDyE8EcEOI" content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control">
   <meta data-page-node-id="GCSODwNPJevvk1JI1FArEY" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
-<title data-page-node-id="7ONA7MAUjcFYHWeUGuZuex" data-pnid-children="dOERHW9cfxMAcYk0ZuAElT">Liam · 个人作品集 ｜ 产品运营 · 2027 届校招</title>
+<title data-page-node-id="7ONA7MAUjcFYHWeUGuZuex" data-pnid-children="dOERHW9cfxMAcYk0ZuAElT">Liam · 个人作品集 · 2027 届校招</title>
 <meta data-page-node-id="6u0Nja5cxFo9OjbfRRFIWf" content="林子炀 —— 吉林大学工商管理（数字经济与投资管理方向）2027 届，美团产品运营实习生。AI 产品开发 / 品牌·内容运营 / 数据分析 三大作品板块。" name="description">
 <link data-page-node-id="dXbBSlGi4htBjHEgTZfrkC" href="assets/bTGNANfN3T913ad8XBAzn2.png" rel="icon" type="image/png">
 <meta data-page-node-id="ovVq6XOpOiLTzh6491xm6u" content="Liam · 个人作品集" property="og:title">
@@ -1640,7 +1640,15 @@ nav.nav-hide{transform:translateY(-110%);}
 }
 
 /* 秘境 · 独立游戏页（不在导航，隐藏彩蛋） */
-.game-wrap{max-width:1040px;padding-top:clamp(36px,4vw,56px);padding-bottom:40px;}
+.game-wrap{max-width:1040px;padding-top:clamp(36px,4vw,56px);padding-bottom:40px;position:relative;}
+/* 68 虎杖头像：只做标题右侧的氛围层，四边羽化后与暗底融在一起，不拦点击也不压正文 */
+.game-wrap{isolation:isolate;}
+.game-portrait{position:absolute;top:0;right:clamp(0px,2vw,24px);z-index:0;
+  width:clamp(180px,26vw,320px);height:auto;pointer-events:none;user-select:none;
+  opacity:.42;mix-blend-mode:screen;filter:contrast(1.05) brightness(.9);
+  -webkit-mask-image:radial-gradient(ellipse 60% 58% at 50% 46%,#000 26%,rgba(0,0,0,.68) 54%,transparent 84%);
+  mask-image:radial-gradient(ellipse 60% 58% at 50% 46%,#000 26%,rgba(0,0,0,.68) 54%,transparent 84%);}
+@media(max-width:700px){.game-portrait{width:170px;top:-6px;right:-18px;opacity:.30;}}
 .game-kicker{display:inline-flex;align-items:center;gap:9px;font-family:"Anton",sans-serif;letter-spacing:3px;
   font-size:12.5px;color:var(--c1);border:2.5px solid var(--ink);border-radius:999px;padding:5px 14px;background:var(--paper);}
 .game-kicker i{width:8px;height:8px;border-radius:50%;background:var(--c1);display:block;animation:giPulse 1.8s infinite;}
@@ -3914,14 +3922,15 @@ footer .f-ghost{
 <!--pnid:xGamePage01--><!-- ================= 秘境 · 独立游戏（隐藏彩蛋，不进导航） ================= -->
 <section data-page-node-id="xGameSection01" class="page" id="page-game">
   <div class="wrap game-wrap">
+    <img class="game-portrait" src="assets/i68-portrait.webp" alt="" aria-hidden="true">
     <div class="game-kicker"><i></i>SECRET AREA · 秘境</div>
     <h1 class="game-title">领域展开<em>人外魔境 · 新宿决战</em></h1>
     <p class="game-proof"><b>全网 2w+</b> 累计游玩 · B站 <b>1.2w</b> · 7 位可操作角色 · 单文件 69.9 MB</p>
     <p class="game-lead">
       五条悟、宿傩、乙骨忧太、虎杖悠仁轮番上场。虚式「茈」的红蓝蓄力、宿傩的「解」「捌」与灶·开、
       乙骨的宇守罗弹与咒力放出、领域展开后的必中判定，还有一套要在 6 秒里点出「人外魔境」的咒力操控——
-      从 v999 打磨到 v1032，69.9 MB 的演出与素材全塞进一个单文件 HTML。这是东坡和足下从零搓出来的同人网页游戏，
-      也是一次「AI Coding 到底能不能做出真东西」的硬碰硬。B 站关注 UP 主，还能解锁「68 年后的虎杖」。
+      从 v0 打磨到 v1000+，迭代了 1000+ 次，69.9 MB 的演出与素材全部装进一个单文件 HTML。
+      这是一部从零完成的同人网页游戏，也是一次「AI Coding 到底能不能做出真东西」的硬碰硬。
     </p>
     <div class="game-stats">
       <div class="gs"><em>2w+</em><span>全网累计游玩</span></div>
@@ -3929,47 +3938,47 @@ footer .f-ghost{
       <div class="gs"><em>7</em><span>可操作角色</span></div>
       <div class="gs"><em>86</em><span>特效种类</span></div>
       <div class="gs"><em>495</em><span>对白与旁白</span></div>
-      <div class="gs"><em>4.15万</em><span>行手写代码</span></div>
+      <div class="gs"><em>4.15万</em><span>行代码</span></div>
     </div>
     <div class="game-meta">
-      <span>单人 · 回合制</span><span>v1032 · 单文件 HTML</span><span>B 站 TOY / 网页 / APK</span><span>AI Coding 从 0 到 1</span>
+      <span>单人 · 回合制</span><span>v1000+ · 单文件 HTML</span><span>B 站 TOY / 网页 / APK</span><span>AI Coding 从 0 到 1</span>
     </div>
     <a class="btn game-cta" href="https://b23.tv/529YWBp" target="_blank" rel="noopener">
-      去 B 站玩 · 关注解锁 68 虎杖
+      去 B 站玩
       <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
     <a class="btn ghost" href="https://jjk-shinjuku-battle-83982.app.workbuddy.host/?sharecode=HV2H7J6CIV" target="_blank" rel="noopener" style="margin-left:10px">浏览器直接玩 ↗</a>
-    <p class="game-tip">主入口在 B 站：关注 UP 主或通关一次，解锁「68 年后的虎杖」；网页版和 APK 也能直接玩。这一页不在导航里——能翻到这儿，说明你把地图上的每个红叉都点过了。</p>
+    <p class="game-tip">主入口在 B 站，网页版和 APK 也可直接打开。游戏内有隐藏角色「68 年后的虎杖」等待解锁。这一页没有放进导航——能翻到这里，说明已经点过地图上的每个红叉。</p>
 
     <div class="shots game-shots">
       <div class="shot"><img alt="新宿决战 · 标题界面" loading="lazy" decoding="async" src="assets/Ok5MZ1FCElpMeluAKtIY7p.jpg"></div>
-      <div class="shot"><img alt="战斗开场 · 术式演出" loading="lazy" decoding="async" src="assets/IA9bJlbX5SpWdma5OZUD1n.jpg"></div>
-      <div class="shot"><img alt="领域对拼" loading="lazy" decoding="async" src="assets/SbmWeNFiv9kxgxiYXk0PZs.jpg"></div>
+      <div class="shot"><img alt="选人界面 · 术师名簿" loading="lazy" decoding="async" src="assets/game-roster.jpg"></div>
+      <div class="shot"><img alt="战斗结算 · 战报" loading="lazy" decoding="async" src="assets/game-report.jpg"></div>
     </div>
 
     <div class="game-note">
       <h3>为什么把它藏起来</h3>
       <p>
-        因为它跟求职没直接关系——它只是一个人把喜欢的东西认真做完的样子。
-        从 v999 到 v1032，「解」与「捌」的演出重排过，音效换过三轮，四张街景改成墨蓝线稿，
-        B 站关注解锁还踩了一整夜的坑。需求拆解、手感调参、演出节奏、单文件性能取舍，
-        和做一个产品没什么两样。差别只在于，这次的血条是他自己画的。
+        因为它跟求职没有直接关系——更像是一个人把喜欢的东西认真做完的样本。
+        从 v0 到 v1000+，1000+ 次迭代里，「解」与「捌」的演出重排过，音效换过三轮，四张街景改成墨蓝线稿，
+        隐藏角色的解锁机制也调了整整一夜。需求拆解、手感调参、演出节奏、单文件性能取舍，
+        和做一个产品没什么两样。差别只在于，所有血条都是手绘的。
       </p>
       <h3>它跑出了什么</h3>
       <p>截至 2026 年 12 月，B站 TOY 版累计游玩 <b>1.2 万次</b>；加上站外链接与 APK 下载，全网 <b>超过 2 万次</b>。
       对一个零投放、零后端、只靠一个 <code>.html</code> 分发的同人作品，这个量级说明「点开就能玩」这个决定是对的——
       它把「想玩」和「玩到」之间的距离压到了最短。</p>
-      <p>撑起这 2 万次的是 69.9 MB 单文件里的家底：<b>4.15 万行</b>手写代码、<b>256 个</b>内联素材、
+      <p>撑起这 2 万次的是 69.9 MB 单文件里的家底：<b>4.15 万行</b>代码、<b>256 个</b>内联素材、
       <b>7 位</b>可操作角色、<b>86 种</b>特效、<b>495 句</b>对白与旁白。没有框架、没有构建产物、没有服务器，
       所有东西都在那一个文件里。</p>
 
-      <h3>数字背后我做的三个判断</h3>
+      <h3>数字背后的三个判断</h3>
       <p><b>① 分发即产品。</b>目标用户不会为一个小游戏装环境、开服务器，所以载体只能是「双击即玩」：
       素材 Base64 内联、逻辑零依赖、断网可跑。代价是 69.9 MB 的体积，收益是 2 万次游玩里几乎没有「想玩但打不开」的流失。</p>
-      <p><b>② 把随机摊开给玩家看。</b>BOSS 每回合的出招原本是暗骰，玩家只能挨完才知道。我把随机池提前到玩家回合掷一次并公示为「意图条」——
+      <p><b>② 把随机摊开给玩家看。</b>BOSS 每回合的出招原本是暗骰，玩家只能挨完才知道。设计上将随机池提前到玩家回合掷一次，并公示为「意图条」——
       决策从「猜」变成「选」，这是留存曲线里最直接的一次改善。</p>
       <p><b>③ 反馈落到数值，不落到感觉。</b>音量、音效、按钮、字体全部被翻译成具体数值再改
-      （例如某角色技能音效 0.95 → 0.45，主 BGM 0.46 → 0.62），每版留指纹、可回滚。版本号滚到 v1032，就是这套节奏的产物。</p>
+      （例如某角色技能音效 0.95 → 0.45，主 BGM 0.46 → 0.62），每版留指纹、可回滚。版本号迭代到 1000+，就是这套节奏的产物。</p>
       <p style="font-size:12px;opacity:.6;margin-top:10px;">数据口径：平台后台的「启动次数」，统计截至 2026-12。</p>
     </div>
     <div class="game-back"><a href="#home">← 回到画卷</a></div>
@@ -4153,7 +4162,7 @@ footer .f-ghost{
       <div class="fr-line"><b>实习 · 安永</b><span>品牌传播实习 · 公众号 40+ 篇推文 · 单篇最高 1.1 万阅读 · 消博会项目总曝光 47 万+</span></div>
       <div class="fr-line"><b>内容 · 个人</b><span>个人短视频账号累计播放 25 万+ · 应届生专题新增行家 44/63 人 · 10 人新媒体团队带队经验</span></div>
       <div class="fr-line"><b>竞赛</b><span>「尖烽时刻」全国商业模拟大赛 中国赛区二等奖 · 团队队长 · 主导财务建模与经营决策</span></div>
-      <div class="fr-line"><b>作品</b><span>萌芽运营助手（4 大模块）· 沙盘模拟计算系统 0→1 · 本作品集网站 · 单文件网页游戏「新宿决战」v1032 · B 站可玩</span></div>
+      <div class="fr-line"><b>作品</b><span>萌芽运营助手（4 大模块）· 沙盘模拟计算系统 0→1 · 本作品集网站 · 单文件网页游戏「新宿决战」v1000+ · B 站可玩</span></div>
       <div class="fr-line"><b>工具</b><span>AI Agent 搭建 · WorkBuddy · NoCode · Trae · Excel · SQL · 剪映 · 秀米 · 可画</span></div>
       <div class="fr-line"><b>方向</b><span>AI · 产品运营 / 品牌营销 / 用户与内容运营 · 2027 届校招进行中</span></div>
       <div class="fr-quote">凡经他手 · 皆成作品</div>
