@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>边缘骑手 2077 · 开发说明 — 林子炀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF4EE; --bg-soft:#DFEAE2; --ink:#3E4A42; --paper:#FBFEFB;
+  --c1:#457B7D; --c2:#D5AFA1; --title:#3A5E60;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+header{padding:64px 0 40px;border-bottom:1px solid rgba(58,94,96,.15)}
+.back{display:inline-block;color:var(--c1);text-decoration:none;font-size:13px;font-weight:500;margin-bottom:22px}
+.back:hover{text-decoration:underline}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--c1);font-weight:700;margin-bottom:12px}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(28px,5vw,44px);color:var(--title);font-weight:900;line-height:1.3;margin-bottom:14px}
+.sub{font-size:15px;color:var(--ink);opacity:.82;max-width:640px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta span{font-size:12px;padding:6px 13px;background:var(--paper);border:1px solid rgba(58,94,96,.16);border-radius:999px;color:var(--c1);font-weight:500}
+main{padding:44px 0 80px}
+section{margin-bottom:46px}
+h2{font-family:"Noto Serif SC",serif;font-size:23px;color:var(--title);font-weight:900;margin-bottom:16px;padding-left:14px;border-left:4px solid var(--c2)}
+h3{font-size:16px;color:var(--c1);font-weight:700;margin:22px 0 8px}
+p{font-size:15px;margin-bottom:12px}
+ul{margin:10px 0 10px 22px}
+li{font-size:15px;margin-bottom:8px}
+.card{background:var(--paper);border:1px solid rgba(58,94,96,.14);border-radius:14px;padding:24px 26px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper);border-radius:12px;overflow:hidden}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid rgba(58,94,96,.1)}
+th{background:var(--bg-soft);color:var(--title);font-weight:700}
+tr:last-child td{border-bottom:none}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--bg-soft);padding:2px 6px;border-radius:5px;font-size:.92em;color:var(--c1)}
+.note{font-size:12.5px;opacity:.66;margin-top:10px}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:12px 22px;background:var(--c1);color:#fff;text-decoration:none;border-radius:10px;font-size:14px;font-weight:700}
+.cta:hover{opacity:.9}
+footer{padding:28px 0 50px;border-top:1px solid rgba(58,94,96,.15);font-size:12.5px;opacity:.6}
+@media(max-width:600px){header{padding:40px 0 30px}.card{padding:18px}table{font-size:12.5px}th,td{padding:9px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="./#edgeRiderFeature">← 返回作品集</a>
+  <div class="kicker">PROJECT 06 · 开发说明</div>
+  <h1>赛博朋克：边缘骑手 2077</h1>
+  <p class="sub">一款 Godot 4.8 驱动的开放城市外卖模拟。这份说明记录它的工程形态、玩法系统、数值设计与验证方式，对应作品集造物坊里的第六件作品。</p>
+  <div class="meta"><span>Godot 4.8</span><span>WebAssembly</span><span>v1.57</span><span>PC 浏览器可玩</span></div>
+  <a class="cta" href="https://edgerider2077.app.workbuddy.host/?sharecode=HAR2Q5LLUM" target="_blank" rel="noopener">浏览器直接玩 ↗</a>
+</header>
+
+<main>
+<section>
+  <h2>一、工程形态</h2>
+  <div class="card">
+    <p>核心是一个 Godot 4.8 工程，导出为 Web 后由 <code>index.html</code> + <code>index.js</code> + <code>index.wasm</code> + <code>index.pck</code> 四个文件构成静态站点，浏览器打开即玩，无需服务器逻辑。存档走浏览器本地存储，<code>career.json</code> 持久化。</p>
+    <p>玩法脚本按系统拆分：<code>game_state.gd</code> 管全局状态与经济，<code>order_generator.gd</code> 管派单，<code>security_system.gd</code> 管安保警戒与对话解法，<code>route_planner.gd</code> 与 <code>traffic_manager.gd</code> 管路网与车流，<code>city_view_3d.gd</code> 管 3D 城市渲染，<code>hud.gd</code> 管界面。各系统通过信号解耦。</p>
+  </div>
+</section>
+
+<section>
+  <h2>二、玩法系统</h2>
+  <div class="card">
+    <h3>载具与移动</h3>
+    <p>四款载具（街鼠-01 / 夜枭-07 / 铁胃-03 / 幽灵-EX）各有独立的极速、加速、载重、耗电与耐久参数，手感差异来自真实数值而非贴图。支持上下车、步行、奔跑、潜行、跳跃与自由环视相机。</p>
+    <h3>三张剧情订单</h3>
+    <ul>
+      <li><b>LAST-77《最后一份外卖：企业大厦 77 层》</b>：七种保安、警觉/遮挡/噪音/对话/凭证/贿赂/耐心系统，多种真实解法与 S/A/B/C 分项结算。</li>
+      <li><b>MILK-17《奶茶必须是温的》</b>：真实冷却时间，温/凉保底结算。</li>
+      <li><b>VIP-88《有钱人的特殊要求》</b>：高报酬、顾客对话三选一，潜行姿态真实影响小费、信誉与评价。</li>
+    </ul>
+    <h3>住宅成长</h3>
+    <p>廉价出租屋 → 普通公寓 → 高级公寓 → 顶级豪宅四级成长，独立存档。四级都能从对应建筑门口按 E 进入真实 3D 室内，豪宅含落地窗、吊灯、会客区、吧台与展示当前摩托的专属车库。</p>
+    <h3>世界与反馈</h3>
+    <p>动态天气、五层交叉淡出的自适应音乐、引擎/脚步/环境/安保音效，字幕与 HUD 自绘。</p>
+  </div>
+</section>
+
+<section>
+  <h2>三、数值设计：以彩票站为例</h2>
+  <div class="card">
+    <p>夜光彩票站是「以小博大」的叙事装置，但它背后是一套可复算的概率模型。三档即开票共用 <code>roll = randi_range(1,10000)</code> 的抽取方式，每档含头奖、中大奖、中奖、回本票与空票五个档位。</p>
+    <table>
+      <tr><th>票面</th><th>头奖</th><th>头奖概率</th><th>中奖率</th><th>空票率</th><th>返奖率</th></tr>
+      <tr><td>¥5</td><td>¥500</td><td>0.1%</td><td>75.1%</td><td>24.9%</td><td>≈106%</td></tr>
+      <tr><td>¥20</td><td>¥1000</td><td>0.15%</td><td>75.2%</td><td>24.8%</td><td>≈103%</td></tr>
+      <tr><td>¥50</td><td>¥5000</td><td>0.1%</td><td>75.1%</td><td>24.9%</td><td>≈104%</td></tr>
+    </table>
+    <p style="margin-top:14px">中奖率 75% 主要由「回本票」撑起——花多少中多少，心理上算赢，但游戏只吐回本金；真正赚到钱的概率约 7–10%，头奖是千分之一。另有 10 抽保底（连续 9 张无回本以上，第 10 张强制给回本票）。返奖率用 30 万次蒙特卡洛校验，确保长期为正反馈但不失控。</p>
+    <p class="note">设计判断：数值要算得清，也要调得动——概率建在参数表上，用蒙特卡洛跑期望，再让数值为「以小博大」的叙事服务。</p>
+  </div>
+</section>
+
+<section>
+  <h2>四、验证方式</h2>
+  <div class="card">
+    <p>43+ 项自动检查、487 条测试断言覆盖订单取餐与末端交付、电梯与爬楼、保安门禁、前台与机器人柜、住宅购买与室内、载具、随机订单与存档。每版可一键回归，这是从 v1.0 稳定迭代到 v1.57 的基础。</p>
+    <p>Web 构建侧自测包含：文件白名单精确校验、本地静态服务器逐文件 200、<code>fileSizes</code> 声明与实际字节吻合、JS 语法检查。发布前全部通过。</p>
+  </div>
+</section>
+
+<section>
+  <h2>五、三个设计判断</h2>
+  <div class="card">
+    <p><b>① 把玩法做成系统，不是关卡。</b>订单生成、路线规划、交通流、安保警戒、经济结算各自独立又互相咬合，一张随机订单能跑出不同解法，内容量靠系统组合自然生长。</p>
+    <p><b>② 先建可回归的测试，再谈迭代。</b>没有测试网的版本迭代等于碰运气；487 条断言让每次改动都有明确的通过/失败信号。</p>
+    <p><b>③ 数值要能被解释。</b>彩票返奖率、购房门槛、订单报酬都建在可复算的模型上，既能调，也能讲清楚为什么这么定。</p>
+  </div>
+</section>
+</main>
+
+<footer>林子炀 · 造物坊第六件作品 · 开发说明对应 v1.57 版本</footer>
+</div>
+</body>
+</html>
