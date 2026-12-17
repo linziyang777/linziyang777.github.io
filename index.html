@@ -2080,6 +2080,105 @@ footer .f-ghost{
 .sg-fig .ts{font-family:"Zen Maru Gothic","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:600;}
 .sg-cap{padding:8px 14px 12px;font-size:11.5px;font-weight:600;color:rgba(var(--ink-rgb),.6);text-align:right;letter-spacing:.3px;}
 @media (max-width:480px){.sg-bar{font-size:10.5px;padding:8px 11px;}.sg-cap{font-size:10.5px;}}
+
+    /* ===== EDGERIDER 2077 · 赛博朋克专属皮肤（仅作用于第六件作品） ===== */
+    #edgeRiderFeature{
+      --neon-yellow:#fcee0a; --neon-cyan:#00e5ff; --neon-pink:#ff2a6d;
+      --cyber-bg:#08090c; --cyber-panel:#10141a; --cyber-line:rgba(252,238,10,.42);
+      --bg:#08090c; --bg-soft:#10141a; --paper:#0d1116; --ink:#e8edf2; --ink-rgb:232,237,242;
+      --c1:#00e5ff; --c1-rgb:0,229,255; --c2:#ff2a6d; --title:#fcee0a;
+      --glow-rgb:252,238,10; --ghost-stroke:rgba(252,238,10,.14); --halftone:rgba(0,229,255,.05);
+      position:relative;overflow:hidden;
+      background:
+        linear-gradient(rgba(0,229,255,.045) 1px,transparent 1px) 0 0/100% 34px,
+        linear-gradient(90deg,rgba(255,42,109,.04) 1px,transparent 1px) 0 0/34px 100%,
+        radial-gradient(ellipse 70% 55% at 82% 12%,rgba(0,229,255,.12),transparent 70%),
+        radial-gradient(ellipse 60% 50% at 8% 78%,rgba(255,42,109,.12),transparent 70%),
+        var(--cyber-bg);
+      border-top:3px solid var(--neon-yellow);border-bottom:3px solid var(--neon-yellow);
+      padding:8px 0 26px;
+    }
+    #edgeRiderFeature::before{
+      content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+      background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);
+      opacity:.5;
+    }
+    #edgeRiderFeature .wrap{position:relative;z-index:2}
+    #edgeRiderFeature .game-wrap::after{
+      content:"NIGHT CITY // 2077";position:absolute;right:14px;bottom:-6px;z-index:-1;
+      font-family:"Anton",sans-serif;font-size:clamp(52px,10vw,138px);letter-spacing:4px;
+      color:rgba(252,238,10,.045);white-space:nowrap;pointer-events:none;
+    }
+    #edgeRiderFeature .game-kicker{
+      color:#08090c;background:var(--neon-yellow);border:none;
+      clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);
+      padding:6px 20px 6px 14px;border-radius:0;font-weight:900;
+      box-shadow:0 0 18px rgba(252,238,10,.35);
+    }
+    #edgeRiderFeature .game-title{
+      font-family:"Anton",sans-serif;color:#fff;letter-spacing:2px;position:relative;
+      text-shadow:3px 0 rgba(255,42,109,.75),-3px 0 rgba(0,229,255,.75),0 0 26px rgba(0,229,255,.3);
+    }
+    #edgeRiderFeature .game-title em{
+      color:var(--neon-yellow);font-style:normal;
+      text-shadow:3px 0 rgba(255,42,109,.7),-3px 0 rgba(0,229,255,.7);
+    }
+    #edgeRiderFeature .game-proof{color:rgba(0,229,255,.82);font-family:ui-monospace,Consolas,monospace;letter-spacing:1px}
+    #edgeRiderFeature .game-proof b{color:var(--neon-yellow)}
+    #edgeRiderFeature .game-lead{color:rgba(232,237,242,.82);border-left:3px solid var(--neon-pink);padding-left:16px}
+    #edgeRiderFeature .game-stats .gs{
+      background:var(--cyber-panel);border:1px solid var(--cyber-line);border-radius:0;
+      clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);
+      box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),0 0 0 rgba(0,0,0,0);
+      transition:background .2s ease,box-shadow .2s ease;
+    }
+    #edgeRiderFeature .game-stats .gs:hover{
+      background:#161c24;box-shadow:0 0 16px rgba(0,229,255,.3);
+    }
+    #edgeRiderFeature .gs em{color:var(--neon-yellow);font-family:"Anton",sans-serif;letter-spacing:1px}
+    #edgeRiderFeature .gs span{color:rgba(0,229,255,.72);font-size:11px;letter-spacing:.5px}
+    #edgeRiderFeature .game-meta span{
+      border:1px solid rgba(0,229,255,.4);border-radius:0;color:var(--neon-cyan);
+      background:rgba(0,229,255,.06);font-family:ui-monospace,Consolas,monospace;font-size:11px;
+      clip-path:polygon(6px 0,100% 0,100% 100%,0 100%,0 6px);
+    }
+    #edgeRiderFeature .btn{
+      clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);
+      border-radius:0;font-family:"Anton",sans-serif;letter-spacing:1.5px;
+    }
+    #edgeRiderFeature .btn.game-cta{
+      background:var(--neon-yellow);color:#08090c;border:none;font-weight:900;
+      box-shadow:0 0 22px rgba(252,238,10,.4);padding:14px 26px;
+    }
+    #edgeRiderFeature .btn.game-cta:hover{background:#fff;color:#08090c;box-shadow:0 0 30px rgba(255,255,255,.55)}
+    #edgeRiderFeature .btn.ghost{
+      border:2px solid var(--neon-cyan);color:var(--neon-cyan);background:rgba(0,229,255,.05);
+    }
+    #edgeRiderFeature .btn.ghost:hover{background:var(--neon-cyan);color:#08090c}
+    #edgeRiderFeature .game-tip{color:rgba(232,237,242,.55);font-family:ui-monospace,Consolas,monospace}
+    #edgeRiderFeature .shot{
+      border:1px solid rgba(0,229,255,.45);border-radius:0;background:var(--cyber-panel);
+      box-shadow:0 0 0 1px rgba(252,238,10,.12),0 8px 26px rgba(0,0,0,.6);
+      position:relative;
+    }
+    #edgeRiderFeature .shot::after{
+      content:"REC";position:absolute;left:10px;top:9px;z-index:2;
+      font-family:ui-monospace,Consolas,monospace;font-size:10px;letter-spacing:2px;
+      color:var(--neon-pink);text-shadow:0 0 8px rgba(255,42,109,.8);
+    }
+    #edgeRiderFeature .game-note{
+      border:1px solid var(--neon-pink);border-radius:0;background:rgba(13,17,22,.96);
+      box-shadow:inset 0 0 30px rgba(255,42,109,.06);
+    }
+    #edgeRiderFeature .game-note h3{color:var(--neon-yellow);font-family:"Anton",sans-serif;letter-spacing:1px;font-size:17px}
+    #edgeRiderFeature .game-note p{color:rgba(232,237,242,.78)}
+    #edgeRiderFeature .game-note b{color:var(--neon-cyan)}
+    #edgeRiderFeature .game-portrait{opacity:.22;filter:contrast(1.25) brightness(.9) hue-rotate(-18deg)}
+    @media(max-width:600px){
+      #edgeRiderFeature .gs span{font-size:10px}
+      #edgeRiderFeature .game-meta span{font-size:10px}
+    }
+
 </style>
 </head>
 <body data-page-node-id="g9XGaN1YGHRRqH6SuEOvu2" data-page="home">
@@ -3314,7 +3413,7 @@ footer .f-ghost{
         </div>
         <span class="sec-tag">网页可玩</span>
       </div>
-      <section class="game-feature" id="edgeRiderFeature">
+      <section class="game-feature cyber-2077" id="edgeRiderFeature">
   <div class="wrap game-wrap">
     <img class="game-portrait" src="assets/edge_title.png" alt="" aria-hidden="true">
     <div class="game-kicker"><i></i>GODOT 4.8 · 开放世界 / 模拟经营</div>
