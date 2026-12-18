@@ -2174,6 +2174,165 @@ footer .f-ghost{
     #edgeRiderFeature .game-note p{color:rgba(232,237,242,.78)}
     #edgeRiderFeature .game-note b{color:var(--neon-cyan)}
     #edgeRiderFeature .game-portrait{opacity:.22;filter:contrast(1.25) brightness(.9) hue-rotate(-18deg)}
+    /* ============================================================
+       #gameFeature · 咒术回战漫画风覆盖（仅作用于新宿决战板块）
+       设计语言：黑白漫画 + 半色调网点 + 朱红/苍蓝双色 + 墨线硬边
+       不规则的斜切/缺角边框取代规则圆角，速度线背景营造分镜张力
+       ============================================================ */
+    #gameFeature{
+      --manga-ink:#0c0c0e;        /* 墨黑 */
+      --manga-paper:#f2ece0;      /* 漫画纸米白 */
+      --manga-red:#d7261e;        /* 朱红·血 */
+      --manga-blue:#2f4a7a;       /* 苍·靛蓝 */
+      --manga-line:#0a0a0a;
+      --bg:#111114; --bg-soft:#1a1a1e; --paper:#f2ece0; --ink:#f4f0e6; --ink-rgb:244,240,230;
+      --c1:#d7261e; --c1-rgb:215,38,30; --c2:#2f4a7a;
+      --title:#f6f1e6; --ghost-stroke:rgba(244,240,230,.16); --halftone:rgba(244,240,230,.06);
+      --shadow:6px 6px 0 rgba(0,0,0,.65);
+      position:relative;overflow:hidden;
+      border-top:none;border-bottom:none;
+      padding:34px 0 26px;
+      /* 半色调网点 + 放射速度线 + 原街景，三层叠出漫画分镜底 */
+      background:
+        radial-gradient(circle at 50% 50%,rgba(255,255,255,.055) 1px,transparent 1.6px) 0 0/8px 8px,
+        repeating-conic-gradient(from 0deg at 78% 18%,rgba(255,255,255,.028) 0deg 1.2deg,transparent 1.2deg 6deg),
+        linear-gradient(rgba(10,10,12,.90),rgba(10,10,12,.94)),
+        url("assets/shinjuku-street.webp") center/cover no-repeat,
+        #111114;
+    }
+    /* 网点纸：整块叠一层疏密网点和噪点，pointer-events 关掉不拦交互 */
+    #gameFeature::before{
+      content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+      background:
+        radial-gradient(circle at 20% 80%,rgba(215,38,30,.10),transparent 42%),
+        radial-gradient(circle at 88% 26%,rgba(47,74,122,.12),transparent 40%),
+        radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.5px) 0 0/6px 6px;
+      opacity:.9;
+      -webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);
+      mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);
+    }
+    #gameFeature .wrap{position:relative;z-index:2}
+    /* 竖排「领域展开」幽灵字：漫画页边的大字氛围 */
+    #gameFeature .game-wrap::after{
+      content:"領域展開";position:absolute;right:10px;top:8px;z-index:0;
+      font-family:"Zen Maru Gothic","Noto Serif SC",serif;font-weight:900;
+      font-size:clamp(40px,7vw,92px);line-height:.92;letter-spacing:6px;
+      writing-mode:vertical-rl;color:rgba(215,38,30,.07);
+      -webkit-text-stroke:1px rgba(244,240,230,.05);
+      pointer-events:none;user-select:none;white-space:nowrap;
+    }
+    /* kicker：朱红标签 + 手撕斜切右端 */
+    #gameFeature .game-kicker{
+      color:#fff;background:var(--manga-red);border:none;border-radius:0;
+      clip-path:polygon(0 0,100% 0,calc(100% - 11px) 100%,0 100%);
+      padding:6px 22px 6px 14px;font-weight:900;letter-spacing:2px;
+      box-shadow:4px 4px 0 var(--manga-ink);
+    }
+    #gameFeature .game-kicker i{background:#fff;border-radius:0;transform:rotate(45deg)}
+    /* 标题：墨字白面 + 黑描边 + 朱红错位投影，漫画封面感 */
+    #gameFeature .game-title{
+      color:var(--manga-paper);
+      -webkit-text-stroke:1.5px var(--manga-ink);
+      text-shadow:4px 4px 0 var(--manga-red),7px 7px 0 var(--manga-ink);
+      letter-spacing:2px;position:relative;
+    }
+    #gameFeature .game-title em{
+      color:#fff;
+      -webkit-text-stroke:1px var(--manga-ink);
+      text-shadow:3px 3px 0 var(--manga-red),6px 6px 0 var(--manga-ink);
+    }
+    #gameFeature .game-proof{color:rgba(244,240,230,.82);font-weight:800;letter-spacing:1px}
+    #gameFeature .game-proof b{color:var(--manga-red);font-size:17px}
+    #gameFeature .game-lead{
+      color:rgba(244,240,230,.88);
+      border-left:5px solid var(--manga-red);
+      padding-left:16px;position:relative;
+    }
+    /* 数据六格：墨线硬框 + 不规则缺角 + 硬投影，像漫画分格 */
+    #gameFeature .game-stats .gs{
+      background:var(--manga-paper);color:var(--manga-ink);
+      border:3px solid var(--manga-line);border-radius:0;
+      clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);
+      box-shadow:5px 5px 0 var(--manga-red);
+      transition:transform .18s ease,box-shadow .18s ease;
+      position:relative;
+    }
+    #gameFeature .game-stats .gs::before{
+      content:"";position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(circle at 100% 100%,rgba(12,12,14,.10) 1px,transparent 1.6px) 0 0/7px 7px;
+    }
+    #gameFeature .game-stats .gs:hover{
+      transform:translate(-2px,-2px) rotate(-.6deg);
+      box-shadow:7px 7px 0 var(--manga-blue);
+    }
+    #gameFeature .gs em{color:var(--manga-red);font-weight:900;letter-spacing:0}
+    #gameFeature .gs span{color:var(--manga-ink);font-weight:900}
+    /* meta 标签：白纸黑框小斜角 */
+    #gameFeature .game-meta span{
+      background:var(--manga-paper);color:var(--manga-ink);
+      border:2.5px solid var(--manga-line);border-radius:0;
+      clip-path:polygon(7px 0,100% 0,100% 100%,0 100%,0 7px);
+      font-weight:900;letter-spacing:.5px;
+    }
+    /* 主按钮：朱红斜切 + 墨色硬投影，绝不圆角 */
+    #gameFeature .btn.game-cta{
+      background:var(--manga-red);color:#fff;border:3px solid var(--manga-ink);
+      border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%);
+      box-shadow:5px 5px 0 var(--manga-ink);font-weight:900;letter-spacing:2px;
+      padding:14px 26px;transition:transform .15s,box-shadow .15s;
+    }
+    #gameFeature .btn.game-cta:hover{
+      transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--manga-ink);
+      background:#ff3228;
+    }
+    /* 次按钮：白纸墨框，斜角呼应 */
+    #gameFeature .btn.ghost{
+      background:var(--manga-paper);color:var(--manga-ink);
+      border:3px solid var(--manga-ink);border-radius:0;
+      clip-path:polygon(13px 0,100% 0,100% 100%,0 100%,0 13px);
+      box-shadow:5px 5px 0 var(--manga-blue);font-weight:900;
+      transition:transform .15s,box-shadow .15s;
+    }
+    #gameFeature .btn.ghost:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--manga-blue)}
+    #gameFeature .game-tip{color:rgba(244,240,230,.78);font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+    /* 截图：漫画分格边框 + 胶带角标 */
+    #gameFeature .shot{
+      border:3px solid var(--manga-ink);border-radius:0;background:var(--manga-ink);
+      box-shadow:5px 5px 0 var(--manga-paper);position:relative;overflow:hidden;
+    }
+    #gameFeature .shot img{display:block;filter:contrast(1.05) saturate(.92)}
+    /* 说明框：白纸漫画格 + 朱红侧标 */
+    #gameFeature .game-note{
+      background:var(--manga-paper);color:var(--manga-ink);
+      border:3px solid var(--manga-ink);border-radius:0;
+      box-shadow:7px 7px 0 rgba(0,0,0,.55);
+      clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);
+      padding:22px 24px;position:relative;
+    }
+    #gameFeature .game-note h3{
+      color:var(--manga-red);font-weight:900;letter-spacing:1px;
+      padding-left:14px;position:relative;
+    }
+    #gameFeature .game-note h3::before{
+      content:"";position:absolute;left:0;top:2px;bottom:2px;width:6px;background:var(--manga-red);
+    }
+    #gameFeature .game-note p{color:rgba(12,12,14,.82);font-weight:600}
+    #gameFeature .game-note b{color:var(--manga-red);font-weight:900}
+    #gameFeature .game-note code{background:rgba(215,38,30,.10);color:var(--manga-ink);padding:1px 5px}
+    #gameFeature .game-back a{color:var(--manga-red);border-bottom-color:var(--manga-red)}
+    /* 头像保持氛围层，提一点红调与漫画网点融合 */
+    #gameFeature .game-portrait{opacity:.34;filter:contrast(1.15) brightness(.92) sepia(.12)}
+    @media(max-width:600px){
+      #gameFeature .game-title{text-shadow:3px 3px 0 var(--manga-red),5px 5px 0 var(--manga-ink)}
+      #gameFeature .game-title em{text-shadow:2px 2px 0 var(--manga-red),4px 4px 0 var(--manga-ink)}
+      #gameFeature .gs span{font-size:10.5px}
+      #gameFeature .game-meta span{font-size:10.5px}
+      #gameFeature .game-wrap::after{font-size:52px;opacity:.6}
+    }
+    @media (prefers-reduced-motion:reduce){
+      #gameFeature .game-kicker i{animation:none}
+    }
+
     @media(max-width:600px){
       #edgeRiderFeature .gs span{font-size:10px}
       #edgeRiderFeature .game-meta span{font-size:10px}
