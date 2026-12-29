@@ -6189,5 +6189,677 @@ function showExploreNote(id, custom){
 setPage(location.hash.replace("#","") || "home", true);
 revealScan();
 </script>
+
+<!-- MP-MOTION-INJECT -->
+<style id="mpMotionStyle">
+/* ==========================================================================
+   作品集动效正式合入版 · 6 项交互 + .game-tip 墨底文字对比度修复
+   以独立 <style> 注入，保留原站全部样式与开场动画；window.__MP 可逐项关闭用于回归测试。
+   ========================================================================== */
+
+/* ---------- 1. 导航分段滑块 + 卷轴进度墨线（segmented-field-menu + scroll-progress-timeline） ---------- */
+html.mp-on-nav .nav-links { position: relative; }
+html.mp-on-nav .nav-links a { position: relative; z-index: 1; transition: color .2s ease, border-color .2s ease; }
+/* 开启滑块时让原 .active 的静态实底让位给可滑动墨块（仅作用域内生效，关闭开关立即恢复原版） */
+html.mp-on-nav .nav-links a.active { background: transparent; color: var(--c2); border-color: transparent; }
+html.mp-on-nav .nav-links a:hover { background: rgba(var(--c1-rgb), .08); transform: none; }
+.mp-nav-pill {
+  position: absolute; left: 0; top: 0; height: 35px; width: 60px;
+  border-radius: 999px; pointer-events: none; z-index: 0;
+  background: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(var(--c1-rgb), .35);
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition: transform .28s cubic-bezier(.16, 1, .3, 1), width .28s cubic-bezier(.16, 1, .3, 1), opacity .2s ease;
+}
+html.mp-on-nav .mp-nav-pill.is-ready { opacity: 1; }
+.mp-nav-progress {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  pointer-events: none; z-index: 30; overflow: hidden; opacity: 0; transition: opacity .2s;
+}
+html.mp-on-nav .mp-nav-progress { opacity: 1; }
+.mp-nav-progress > i {
+  display: block; width: 100%; height: 100%; background: var(--c1);
+  transform-origin: left center; transform: scaleX(var(--mp-sp, 0));
+  transition: transform .12s linear;
+}
+html.wx-lite .mp-nav-progress > i { transition: none; }
+
+/* ---------- 2. 墨框流光 + 硬投影微倾（beam-glow-states 纯 CSS 版 + animation-systems） ---------- */
+.mp-card-on { position: relative; }
+.mp-border-glow, .mp-sheen {
+  position: absolute; pointer-events: none; border-radius: inherit; opacity: 0;
+  transition: opacity .26s ease;
+}
+.mp-border-glow {
+  inset: -2.5px; padding: 3px; z-index: 6;
+  background: radial-gradient(190px circle at var(--mx, 50%) var(--my, 50%), var(--c1) 0%, rgba(var(--c1-rgb), .45) 45%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.mp-sheen {
+  inset: 0; z-index: -1;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--c1-rgb), .10), transparent 72%);
+}
+html.mp-on-card .mp-card-on:hover > .mp-border-glow,
+html.mp-on-card .mp-card-on:hover > .mp-sheen { opacity: 1; }
+/* 内部建立层叠上下文，负 z-index 光斑只压在卡片底色上、不动原有子元素定位 */
+html.mp-on-card .mp-card-on { isolation: isolate; }
+
+html.mp-on-card .mod.mp-card-on {
+  transition: transform .32s cubic-bezier(.16, 1, .3, 1), box-shadow .32s ease, border-color .25s ease;
+}
+html.mp-on-card .award.mp-card-on {
+  transition: transform .28s cubic-bezier(.16, 1, .3, 1), box-shadow .28s ease;
+}
+html.mp-on-card .mod.mp-card-on:hover,
+html.mp-on-card .award.mp-card-on:hover {
+  transform: perspective(900px) rotateX(var(--mp-rx, 0deg)) rotateY(var(--mp-ry, 0deg)) translateY(-5px);
+  box-shadow: 0 10px 0 rgba(var(--ink-rgb), .10), 0 20px 34px rgba(var(--ink-rgb), .18);
+}
+html.mp-on-card .panel.mp-card-on {
+  transition: box-shadow .3s ease;
+}
+html.mp-on-card .panel.mp-card-on:hover {
+  box-shadow: 0 14px 30px rgba(var(--ink-rgb), .18), 0 3px 0 rgba(var(--c1-rgb), .22);
+}
+/* 触屏设备不启用倾角与悬停光斑 */
+@media (hover: none), (pointer: coarse) {
+  .mp-border-glow, .mp-sheen { display: none !important; }
+  html.mp-on-card .mod.mp-card-on:hover, html.mp-on-card .award.mp-card-on:hover {
+    transform: none; box-shadow: 0 6px 18px rgba(var(--ink-rgb), .14);
+  }
+  html.mp-on-card .mod.mp-card-on:active, html.mp-on-card .award.mp-card-on:active {
+    transform: scale(.99);
+  }
+}
+
+/* ---------- 3. 流水线通电 + 图表落笔成图（scroll-progress-timeline） ---------- */
+html.mp-on-flow .flow.mp-flow-ready .step {
+  opacity: 0; transform: translateY(14px);
+}
+html.mp-on-flow .flow.mp-flow-ready .arr {
+  opacity: .22; transform: scaleX(.35); display: inline-block; transform-origin: left center;
+}
+html.mp-on-flow .flow.mp-flow-ready.mp-flow-go .step {
+  opacity: 1; transform: translateY(0);
+  transition: opacity .45s cubic-bezier(.16, 1, .3, 1) calc(var(--fi, 0) * .12s),
+              transform .45s cubic-bezier(.16, 1, .3, 1) calc(var(--fi, 0) * .12s);
+}
+html.mp-on-flow .flow.mp-flow-ready.mp-flow-go .arr {
+  opacity: 1; transform: scaleX(1); color: var(--c1);
+  transition: opacity .32s ease calc(var(--fi, 0) * .12s + .05s),
+              transform .38s cubic-bezier(.16, 1, .3, 1) calc(var(--fi, 0) * .12s + .05s),
+              color .3s ease calc(var(--fi, 0) * .12s + .05s);
+}
+html.mp-on-flow .chart-box.mp-chart-ready rect[data-mp-bar] {
+  transform-box: view-box;
+  transform-origin: var(--mp-ox, 50px) var(--mp-oy, 250px);
+  transform: scaleY(var(--mp-sy, 1));
+  transition: transform .72s cubic-bezier(.16, 1, .3, 1) var(--mp-d, 0s);
+}
+html.mp-on-flow .chart-box.mp-chart-ready path[data-mp-line] {
+  stroke-dashoffset: var(--mp-dashoff, 0px);
+  transition: stroke-dashoffset 1s cubic-bezier(.16, 1, .3, 1) .15s;
+}
+
+/* ---------- 4. 中文金句滚动聚焦（scroll-scrubbed-word-reveal 中文化） ---------- */
+.mp-sr {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important;
+  padding: 0 !important; margin: -1px !important; border: 0 !important;
+}
+.mp-phrase { position: relative; }
+.mp-phrase .mp-w {
+  display: inline-block;
+  opacity: calc(.18 + .82 * var(--mp-wp, 0));
+  transform: translate3d(0, calc((1 - var(--mp-wp, 0)) * 10px), 0);
+  vertical-align: baseline;
+}
+html.wx-lite .mp-phrase .mp-w { will-change: auto; }
+
+/* ---------- 5. 游戏海报手电揭示（reveal-hover-effect + reveal-ink-on-hover） ---------- */
+.mp-torch-frame {
+  position: relative; overflow: hidden;
+  border-bottom: 2.5px solid var(--ink);
+  touch-action: pan-y;
+}
+.mp-torch-frame > .mp-torch-base {
+  border-bottom: 0 !important;
+  display: block; width: 100%;
+  filter: grayscale(1) contrast(1.34) brightness(.72);
+  transition: filter .35s ease;
+}
+.mp-torch-frame.mp-torch-pin > .mp-torch-base { filter: none; }
+.mp-torch-top {
+  position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle var(--tr, 0px) at var(--tx, 50%) var(--ty, 50%), #000 0%, #000 42%, rgba(0,0,0,.72) 60%, rgba(0,0,0,.24) 80%, transparent 100%);
+  mask-image: radial-gradient(circle var(--tr, 0px) at var(--tx, 50%) var(--ty, 50%), #000 0%, #000 42%, rgba(0,0,0,.72) 60%, rgba(0,0,0,.24) 80%, transparent 100%);
+}
+.mp-torch-top img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mp-torch-frame.mp-torch-pin > .mp-torch-top { opacity: 0; }
+.mp-torch-btn {
+  position: absolute; top: 10px; right: 10px; z-index: 4;
+  font: 700 11.5px/1.2 "Noto Sans SC", system-ui, sans-serif;
+  padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  border: 2px solid #1b2128; background: rgba(251, 254, 251, .94); color: #1b2128;
+  box-shadow: 2px 2px 0 #1b2128;
+}
+
+/* ---------- 6. 离屏动画休眠（optimize-web-animations） ---------- */
+html.mp-on-perf .mp-off *,
+html.mp-on-perf .mp-off::before,
+html.mp-on-perf .mp-off::after,
+html.mp-on-perf .mp-off *::before,
+html.mp-on-perf .mp-off *::after,
+html.mp-on-perf .mp-off-self,
+html.mp-on-perf .mp-off-self::before,
+html.mp-on-perf .mp-off-self::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- 7. 原站墨底区块说明文字对比度修复 ---------- */
+/* 原站 #gameFeature 只改了 --ink 变量，但 .game-tip 的 color 从 body 继承了计算后的深色值 */
+.game-feature .game-tip { color: var(--ink); }
+
+</style>
+<script id="mpMotionScript">
+/* 作品集动效正式合入版 · 独立 IIFE，不修改原站函数，可通过 window.__MP 控制 */
+(function () {
+  'use strict';
+
+  var S = { nav: true, card: true, flow: true, phrase: true, torch: true, perf: true };
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function onPage(el) { var p = el && el.closest ? el.closest('.page') : null; return p && p.classList.contains('on'); }
+
+  /* ========== 共享被动滚动调度（只合并 nav + phrase 的写入） ========== */
+  var scrollTicking = false;
+  function onScrollOrResize() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function () {
+      scrollTicking = false;
+      if (S.nav) updateNavProgress();
+      if (S.phrase) updatePhrases();
+    });
+  }
+  window.addEventListener('scroll', onScrollOrResize, { passive: true });
+  window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+  /* ========== 1. 导航分段滑块 + 卷轴进度墨线 ========== */
+  var navEl = document.querySelector('nav');
+  var navLinks = document.querySelector('.nav-links');
+  var pillEl = null, barWrap = null;
+
+  function buildNav() {
+    if (!navEl || !navLinks || pillEl) return;
+    pillEl = document.createElement('span');
+    pillEl.className = 'mp-nav-pill';
+    pillEl.setAttribute('aria-hidden', 'true');
+    pillEl.style.top = '0px';
+    navLinks.insertBefore(pillEl, navLinks.firstChild);
+
+    barWrap = document.createElement('div');
+    barWrap.className = 'mp-nav-progress';
+    barWrap.setAttribute('aria-hidden', 'true');
+    barWrap.innerHTML = '<i></i>';
+    navEl.appendChild(barWrap);
+
+    if (window.MutationObserver) {
+      new MutationObserver(function () { if (S.nav) schedulePill(); }).observe(document.body, {
+        attributes: true, attributeFilter: ['data-page']
+      });
+      new MutationObserver(function () { if (S.nav) schedulePill(); }).observe(navLinks, {
+        attributes: true, subtree: true, attributeFilter: ['class']
+      });
+    }
+    setTimeout(schedulePill, 80);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedulePill);
+  }
+  var pillPending = false;
+  function schedulePill() {
+    if (pillPending) return;
+    pillPending = true;
+    requestAnimationFrame(function () { pillPending = false; updatePill(); });
+  }
+  function updatePill() {
+    if (!pillEl || !navLinks || !S.nav) return;
+    var cur = document.body.getAttribute('data-page') || 'home';
+    var a = navLinks.querySelector('a[data-nav="' + cur + '"]') || navLinks.querySelector('a.active');
+    if (!a) return;
+    var ph = pillEl.offsetHeight || 35;
+    var y = a.offsetTop + (a.offsetHeight - ph) / 2;
+    pillEl.style.width = a.offsetWidth + 'px';
+    pillEl.style.transform = 'translate3d(' + a.offsetLeft + 'px, ' + y + 'px, 0)';
+    pillEl.classList.add('is-ready');
+  }
+  function updateNavProgress() {
+    if (!barWrap) return;
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var p = clamp(window.scrollY / max, 0, 1);
+    barWrap.style.setProperty('--mp-sp', p.toFixed(4));
+  }
+  function setNav(on) {
+    document.documentElement.classList.toggle('mp-on-nav', on);
+    if (on) { buildNav(); updatePill(); updateNavProgress(); }
+    else if (pillEl) pillEl.classList.remove('is-ready');
+  }
+
+  /* ========== 2. 墨框流光 + 硬投影微倾 ========== */
+  var cardEls = [];
+  function initCards() {
+    cardEls = Array.prototype.slice.call(document.querySelectorAll('.page .mod, .page .award, .page .panel'));
+    cardEls.forEach(function (el) {
+      if (el.__mpCardBound) return;
+      el.__mpCardBound = true;
+      el.addEventListener('pointerenter', function (e) {
+        if (!S.card || e.pointerType === 'touch') return;
+        cardMove(el, e);
+      });
+      el.addEventListener('pointermove', function (e) {
+        if (!S.card || e.pointerType === 'touch') return;
+        cardMove(el, e);
+      });
+      el.addEventListener('pointerleave', function () {
+        el.style.setProperty('--mp-rx', '0deg');
+        el.style.setProperty('--mp-ry', '0deg');
+      });
+    });
+  }
+  function cardMove(el, e) {
+    if (!el.classList.contains('mp-card-on')) return;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    el.style.setProperty('--mx', x.toFixed(1) + 'px');
+    el.style.setProperty('--my', y.toFixed(1) + 'px');
+    if (el.classList.contains('mod') || el.classList.contains('award')) {
+      var ry = ((x / r.width) - 0.5) * 3.2;
+      var rx = (0.5 - (y / r.height)) * 3.2;
+      el.style.setProperty('--mp-ry', ry.toFixed(2) + 'deg');
+      el.style.setProperty('--mp-rx', rx.toFixed(2) + 'deg');
+    }
+  }
+  function setCard(on) {
+    if (!cardEls.length) initCards();
+    cardEls.forEach(function (el) {
+      var g = el.querySelector(':scope > .mp-border-glow');
+      var s = el.querySelector(':scope > .mp-sheen');
+      if (on) {
+        el.classList.add('mp-card-on');
+        if (!s) { s = document.createElement('i'); s.className = 'mp-sheen'; s.setAttribute('aria-hidden', 'true'); el.appendChild(s); }
+        if (!g) { g = document.createElement('i'); g.className = 'mp-border-glow'; g.setAttribute('aria-hidden', 'true'); el.appendChild(g); }
+      } else {
+        el.classList.remove('mp-card-on');
+        if (g) g.remove();
+        if (s) s.remove();
+        el.style.removeProperty('--mp-rx');
+        el.style.removeProperty('--mp-ry');
+      }
+    });
+  }
+
+  /* ========== 3. 流水线通电 + 图表落笔成图 ========== */
+  var flowIO = null;
+  function prepareFlows() {
+    var flows = Array.prototype.slice.call(document.querySelectorAll('.flow'));
+    flows.forEach(function (fl) {
+      fl.classList.add('mp-flow-ready');
+      fl.classList.remove('mp-flow-go');
+      var si = 0;
+      Array.prototype.slice.call(fl.children).forEach(function (ch) {
+        if (ch.classList.contains('step')) { ch.style.setProperty('--fi', si); si++; }
+        else if (ch.classList.contains('arr')) ch.style.setProperty('--fi', Math.max(0, si - 1));
+      });
+      if (flowIO) flowIO.observe(fl);
+    });
+
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('#page-data .chart-box, .chart-box'));
+    boxes.forEach(function (box) {
+      var svg = box.querySelector('svg');
+      if (!svg) return;
+      box.classList.add('mp-chart-ready');
+      var rects = Array.prototype.slice.call(svg.querySelectorAll('rect'));
+      var idx = 0;
+      rects.forEach(function (r) {
+        var w = parseFloat(r.getAttribute('width') || '0');
+        var h = parseFloat(r.getAttribute('height') || '0');
+        var y = parseFloat(r.getAttribute('y') || '0');
+        var x = parseFloat(r.getAttribute('x') || '0');
+        if (w >= 20 && h >= 30 && y >= 40) {
+          r.setAttribute('data-mp-bar', '1');
+          r.style.setProperty('--mp-ox', (x + w / 2).toFixed(1) + 'px');
+          r.style.setProperty('--mp-oy', (y + h).toFixed(1) + 'px');
+          r.style.setProperty('--mp-d', (idx * 0.055).toFixed(3) + 's');
+          r.style.setProperty('--mp-sy', '0');
+          idx++;
+        }
+      });
+      var paths = Array.prototype.slice.call(svg.querySelectorAll('polyline[stroke], path[stroke]'));
+      var pi = 0;
+      paths.forEach(function (p) {
+        if (typeof p.getTotalLength !== 'function') return;
+        var len = p.getTotalLength();
+        if (len < 40) return;
+        p.setAttribute('data-mp-line', '1');
+        p.style.strokeDasharray = len.toFixed(1) + 'px';
+        p.style.setProperty('--mp-dashoff', len.toFixed(1) + 'px');
+        pi++;
+      });
+      box.__mpHasBars = idx > 0 || pi > 0;
+      if (flowIO && box.__mpHasBars) flowIO.observe(box);
+    });
+  }
+  function setFlow(on) {
+    if (flowIO) { flowIO.disconnect(); flowIO = null; }
+    var flows = document.querySelectorAll('.flow');
+    var boxes = document.querySelectorAll('.chart-box');
+    if (!on) {
+      flows.forEach(function (fl) {
+        fl.classList.remove('mp-flow-ready', 'mp-flow-go');
+        Array.prototype.forEach.call(fl.children, function (ch) { ch.style.removeProperty('--fi'); });
+      });
+      boxes.forEach(function (box) {
+        box.classList.remove('mp-chart-ready', 'mp-chart-in');
+        box.querySelectorAll('[data-mp-bar]').forEach(function (r) {
+          r.removeAttribute('data-mp-bar');
+          r.style.removeProperty('--mp-ox'); r.style.removeProperty('--mp-oy');
+          r.style.removeProperty('--mp-d'); r.style.removeProperty('--mp-sy');
+        });
+        box.querySelectorAll('[data-mp-line]').forEach(function (p) {
+          p.removeAttribute('data-mp-line');
+          p.style.removeProperty('stroke-dasharray');
+          p.style.removeProperty('--mp-dashoff');
+        });
+      });
+      return;
+    }
+    flowIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting || !S.flow) return;
+        flowIO.unobserve(en.target);
+        if (en.target.classList.contains('flow')) {
+          en.target.classList.add('mp-flow-go');
+        } else if (en.target.classList.contains('chart-box')) {
+          en.target.classList.add('mp-chart-in');
+          en.target.querySelectorAll('[data-mp-bar]').forEach(function (r) { r.style.setProperty('--mp-sy', '1'); });
+          en.target.querySelectorAll('[data-mp-line]').forEach(function (p) { p.style.setProperty('--mp-dashoff', '0px'); });
+        }
+      });
+    }, { threshold: 0.22, rootMargin: '0px 0px -6% 0px' });
+    prepareFlows();
+  }
+
+  /* ========== 4. 中文金句滚动聚焦 ========== */
+  var phraseEls = [];
+  var segInst = null;
+  try { if (window.Intl && Intl.Segmenter) segInst = new Intl.Segmenter('zh-CN', { granularity: 'word' }); } catch (e) {}
+
+  function splitPhrase(el) {
+    var sr = document.createElement('span');
+    sr.className = 'mp-sr';
+    while (el.firstChild) sr.appendChild(el.firstChild);
+
+    var vis = document.createElement('span');
+    vis.className = 'mp-visual';
+    vis.setAttribute('aria-hidden', 'true');
+    var clone = sr.cloneNode(true);
+    var walker = document.createTreeWalker(clone, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if (n.parentElement && /^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(function (n) {
+      var text = n.nodeValue;
+      var parts = [];
+      if (segInst) {
+        try { parts = Array.from(segInst.segment(text), function (s) { return s.segment; }); } catch (e) { parts = []; }
+      }
+      if (!parts.length) {
+        for (var i = 0; i < text.length; i += 3) parts.push(text.slice(i, i + 3));
+      }
+      var frag = document.createDocumentFragment();
+      parts.forEach(function (part) {
+        if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+        var sp = document.createElement('span');
+        sp.className = 'mp-w';
+        sp.style.setProperty('--mp-wp', '0');
+        sp.textContent = part;
+        frag.appendChild(sp);
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+    while (clone.firstChild) vis.appendChild(clone.firstChild);
+    // 安全兜底：分片结果为空时恢复原文，绝不留下视觉空白
+    if (!vis.querySelector('.mp-w')) {
+      while (sr.firstChild) el.appendChild(sr.firstChild);
+      return;
+    }
+    el.appendChild(sr);
+    el.appendChild(vis);
+    el.classList.add('mp-phrase');
+    el.__mpSr = sr;
+  }
+
+  function initPhrases() {
+    var all = Array.prototype.slice.call(document.querySelectorAll('.bubble'));
+    phraseEls = [];
+    all.forEach(function (el) {
+      if (el.querySelector('a, button, svg')) return;
+      var t = (el.textContent || '').trim();
+      if (t.length < 20 || t.length > 96) return;
+      if (phraseEls.length >= 8) return;
+      phraseEls.push(el);
+    });
+  }
+
+  function updatePhrases() {
+    if (!S.phrase) return;
+    var vh = window.innerHeight || 800;
+    phraseEls.forEach(function (el) {
+      if (!el.classList.contains('mp-phrase') || !onPage(el)) return;
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -20 || r.top > vh + 20) return;
+      var p = clamp((vh * 0.88 - r.top) / (vh * 0.36), 0, 1);
+      var words = el.querySelectorAll('.mp-w');
+      var n = words.length;
+      if (!n) return;
+      for (var i = 0; i < n; i++) {
+        var local = clamp(p * (n + 5) - i * 0.92, 0, 1);
+        var sp = words[i];
+        if (sp.__mpLast === undefined || Math.abs(local - sp.__mpLast) >= 0.02 || local === 1 || local === 0) {
+          sp.style.setProperty('--mp-wp', local.toFixed(3));
+          sp.__mpLast = local;
+        }
+      }
+    });
+  }
+
+  function setPhrase(on) {
+    if (on && !phraseEls.length) initPhrases();
+    phraseEls.forEach(function (el) {
+      if (on && !el.classList.contains('mp-phrase')) splitPhrase(el);
+      else if (!on && el.classList.contains('mp-phrase')) {
+        el.classList.remove('mp-phrase');
+        var sr = el.querySelector(':scope > .mp-sr');
+        var vis = el.querySelector(':scope > .mp-visual');
+        el.textContent = '';
+        if (sr) while (sr.firstChild) el.appendChild(sr.firstChild);
+        if (vis) vis.remove();
+        if (sr) sr.remove();
+        delete el.__mpSr;
+      }
+    });
+    if (on) updatePhrases();
+  }
+
+  /* ========== 5. 游戏海报手电揭示 ========== */
+  var torchFrames = [];
+  function buildTorch() {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('.game-feature .shot > img:first-child'));
+    imgs.forEach(function (img) {
+      if (img.__mpFrame && img.parentNode === img.__mpFrame) return;
+      var frame = document.createElement('div');
+      frame.className = 'mp-torch-frame';
+      img.parentNode.insertBefore(frame, img);
+      frame.appendChild(img);
+      img.classList.add('mp-torch-base');
+
+      var top = document.createElement('div');
+      top.className = 'mp-torch-top';
+      top.setAttribute('aria-hidden', 'true');
+      var ti = document.createElement('img');
+      ti.src = img.getAttribute('src');
+      ti.alt = '';
+      top.appendChild(ti);
+      frame.appendChild(top);
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mp-torch-btn';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.textContent = '手电：跟随';
+      frame.appendChild(btn);
+
+      var st = { x: 0, y: 0, tx: 0, ty: 0, r: 0, tr: 0, raf: 0 };
+      function loop() {
+        st.x += (st.tx - st.x) * 0.14;
+        st.y += (st.ty - st.y) * 0.14;
+        st.r += (st.tr - st.r) * 0.14;
+        if (Math.abs(st.tx - st.x) < 0.2) st.x = st.tx;
+        if (Math.abs(st.ty - st.y) < 0.2) st.y = st.ty;
+        if (Math.abs(st.tr - st.r) < 0.2) st.r = st.tr;
+        top.style.setProperty('--tx', st.x.toFixed(1) + 'px');
+        top.style.setProperty('--ty', st.y.toFixed(1) + 'px');
+        top.style.setProperty('--tr', st.r.toFixed(1) + 'px');
+        frame.__mpR = st.r;
+        if (st.x !== st.tx || st.y !== st.ty || st.r !== st.tr) st.raf = requestAnimationFrame(loop);
+        else st.raf = 0;
+      }
+      function kick() { if (!st.raf) st.raf = requestAnimationFrame(loop); }
+
+      frame.addEventListener('pointermove', function (e) {
+        if (!S.torch || frame.classList.contains('mp-torch-pin') || e.pointerType === 'touch') return;
+        var r = frame.getBoundingClientRect();
+        st.tx = e.clientX - r.left; st.ty = e.clientY - r.top;
+        st.tr = clamp(Math.min(r.width, r.height) * 0.44, 110, 230);
+        kick();
+      });
+      frame.addEventListener('pointerleave', function () {
+        if (!S.torch || frame.classList.contains('mp-torch-pin')) return;
+        st.tr = 0; kick();
+      });
+      function togglePin(e) {
+        if (e) e.stopPropagation();
+        var pin = !frame.classList.contains('mp-torch-pin');
+        frame.classList.toggle('mp-torch-pin', pin);
+        btn.setAttribute('aria-pressed', String(pin));
+        btn.textContent = pin ? '手电：常亮' : '手电：跟随';
+        if (pin) { st.tr = 0; st.r = 0; top.style.setProperty('--tr', '0px'); st.raf && cancelAnimationFrame(st.raf); st.raf = 0; }
+      }
+      btn.addEventListener('click', togglePin);
+      frame.addEventListener('dblclick', togglePin);
+      // 触屏轻点图片区域切换常亮/跟随，不影响上下滑动（touch-action: pan-y）
+      frame.addEventListener('pointerup', function (e) {
+        if (e.pointerType === 'touch' && e.target !== btn) togglePin(e);
+      });
+
+      frame.__mpState = st;
+      img.__mpFrame = frame;
+      torchFrames.push(frame);
+    });
+  }
+  function setTorch(on) {
+    if (on) { buildTorch(); return; }
+    torchFrames.forEach(function (frame) {
+      if (frame.__mpState && frame.__mpState.raf) cancelAnimationFrame(frame.__mpState.raf);
+      var img = frame.querySelector('.mp-torch-base');
+      if (img && frame.parentNode) {
+        img.classList.remove('mp-torch-base');
+        frame.parentNode.insertBefore(img, frame);
+        delete img.__mpFrame;
+      }
+      frame.remove();
+    });
+    torchFrames = [];
+  }
+
+  /* ========== 6. 离屏动画休眠 ========== */
+  var perfIO = null;
+  function setPerf(on) {
+    if (perfIO) { perfIO.disconnect(); perfIO = null; }
+    var containers = document.querySelectorAll('.mega-bg, .marquee-band, .exp-map, .skill-wall, .sound-toggle');
+    /* 除叶子节点外，背景容器内部的云团/太阳/尘埃粒子也各自独立观测：
+       容器仍露出一角时，已漂出视口的单颗粒子照样休眠 */
+    var leaves = document.querySelectorAll('.sfx, .hero-kicker .dot, .mega-bg .mega-cloud, .mega-bg .mega-sun, .mega-bg i');
+    if (!on) {
+      document.querySelectorAll('.mp-off, .mp-off-self').forEach(function (n) { n.classList.remove('mp-off', 'mp-off-self'); });
+      document.querySelectorAll('[data-mp-leaf]').forEach(function (n) { n.removeAttribute('data-mp-leaf'); });
+      return;
+    }
+    perfIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!S.perf) return;
+        if (en.target.hasAttribute('data-mp-leaf')) en.target.classList.toggle('mp-off-self', !en.isIntersecting);
+        else en.target.classList.toggle('mp-off', !en.isIntersecting);
+      });
+    }, { threshold: 0 });
+    containers.forEach(function (n) { perfIO.observe(n); });
+    leaves.forEach(function (n) { n.setAttribute('data-mp-leaf', '1'); perfIO.observe(n); });
+  }
+
+  /* ========== 统计真实运行中的动画（供面板和测试读取） ========== */
+  function getStats() {
+    var off = 0, vis = 0;
+    try {
+      var anims = document.getAnimations();
+      for (var i = 0; i < anims.length; i++) {
+        var a = anims[i];
+        if (a.playState !== 'running' || !a.animationName) continue;
+        var ef = a.effect;
+        var t = ef && ef.target;
+        if (t && !t.getBoundingClientRect) t = t.parentElement || t.element;
+        if (!t || !t.getBoundingClientRect) continue;
+        var r = t.getBoundingClientRect();
+        var hiddenPage = false;
+        if (t.closest) { var pg = t.closest('.page'); if (pg && !pg.classList.contains('on')) hiddenPage = true; }
+        var isOff = hiddenPage || r.width === 0 || (r.bottom < 0 || r.top > window.innerHeight);
+        if (isOff) off++; else vis++;
+      }
+    } catch (e) {}
+    return { offscreenRunning: off, visibleRunning: vis };
+  }
+
+/* ========== 正式版启动（默认六项全开，无试验台 UI） ========== */
+  function apply(key, on) {
+    S[key] = !!on;
+    document.documentElement.classList.toggle('mp-on-' + key, S[key]);
+    if (key === 'nav') setNav(S[key]);
+    if (key === 'card') setCard(S[key]);
+    if (key === 'flow') setFlow(S[key]);
+    if (key === 'phrase') setPhrase(S[key]);
+    if (key === 'torch') setTorch(S[key]);
+    if (key === 'perf') setPerf(S[key]);
+  }
+  Object.keys(S).forEach(function (k) { apply(k, true); });
+
+  window.__MP = {
+    state: S,
+    apply: apply,
+    getStats: getStats,
+    phraseEls: phraseEls,
+    torchFrames: function () { return torchFrames.slice(); }
+  };
+})();
+
+</script>
 </body>
 </html>
